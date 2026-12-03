@@ -185,15 +185,11 @@ def execute(args, store, connection, config):
             recover(run, connection)
             hardware.collect(run)
             plans.append(read_json(Path(run.output) / "plan.json"))
+        ledger = Ledger(folder / "budget.json")
+        write_json(folder / "usage-summary.json", ledger.summary())
         store.checkpoint()
         if args.mode == "collect":
             print("Collected available results without submitting jobs.")
-            return
-        store.checkpoint()
-        ledger = Ledger(folder / "budget.json")
-        write_json(folder / "usage-summary.json", ledger.summary())
-        if args.mode == "collect":
-            store.checkpoint()
             return
         if any(b["state"] == "failed" for p in plans for b in p["batches"]):
             raise CloudError("A hardware job failed; saved results and charges are retained. No automatic paid retry.")
@@ -203,8 +199,6 @@ def execute(args, store, connection, config):
             write_json(folder / "campaign.json", campaign)
             store.checkpoint()
             return
-        if any(b["state"] == "failed" for p in plans for b in p["batches"]):
-            raise CloudError("A hardware job failed or was cancelled; results and charges retained. Inspect it before further submissions; no paid retry is automatic.")
         if time.monotonic() >= stop_at:
             print("Paused at the wall-time limit. Run the same window again to resume; pending jobs stay reserved.")
             return

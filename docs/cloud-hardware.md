@@ -55,7 +55,7 @@ After w1 completes, choose w2 on a later day, then w3 on another day. A minimum
 before claiming independent calibration conditions. Later windows reuse the
 exact original physical inputs. All three windows share the same hour budget.
 
-Each Actions run offers a `mlirq-hardware-results` ZIP. Durable data also lives
+Each Actions attempt offers a `mlirq-hardware-<window>-<run>-<attempt>` ZIP. Durable data also lives
 on the state branch under `campaign/`: the budget, full plans, QPY circuits,
 native reports, backend snapshots and collected raw counts/metrics. Collect
 all windows and use the existing `hardware summarize` command for analysis.
