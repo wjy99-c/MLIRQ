@@ -5,6 +5,10 @@ already compiled physical circuits, call MLIRQ, save the actual returned
 circuits, and use a separate Qiskit-level checker for final occurrence counts.
 Real hardware submission is a separate, explicit command.
 
+For the budgeted two-backend, three-window study, follow
+[the one-hour hardware instructions](hardware-one-hour.md): local account
+setup, matching-circuit preflight, four methods, and a shared usage ledger.
+
 ## Install once
 
 From a fresh repository checkout on Ubuntu 24.04:
@@ -42,10 +46,10 @@ These commands run the small smoke configuration. Output directories must be
 new: existing experimental records are never overwritten.
 The checked pilot and pinned revisions are recorded in
 [experiments/pilots/2026-10-06](../experiments/pilots/2026-10-06/README.md).
-RQ3 deliberately includes a conflicting synthetic catalog: the pinned QRisk
-baseline times out on that case, which is recorded and produces a nonzero
-exit status. Inspect the summary to distinguish baseline timeouts from
-correctness failures.
+RQ3 includes a conflicting synthetic catalog. Its historical October pilot
+used an older QRisk implementation that timed out on this case. Current runs
+use the new pinned baseline below; inspect their results rather than assuming
+the historical outcome.
 
 ```sh
 scripts/run-rq1.sh --output results/rq1
@@ -112,13 +116,15 @@ or catalog order, run separate catalog files and retain their hashes.
 
 ## Baselines and ablations
 
-RQ2 and RQ3 run Qiskit-only output, the actual pinned QRisk `disrupt_patterns`
-function, random legal adjacent reorders, and MLIRQ. QRisk revision
-`c51b860505a06618371fd400f7da097c16689f01` is downloaded unchanged and its file
-SHA-256 is checked before execution. No upstream code is vendored. QRisk's
-global rounded-token matching and native counts are retained in its report;
-the shared scoped checker scores every exported baseline circuit. Do not
-compare different counting definitions as if they were the same metric.
+RQ2 and RQ3 run Qiskit-only output, pinned QRisk, random legal adjacent
+reorders, and MLIRQ. The old upstream revision is no longer available. New
+runs use `cdd348fd54be72c27fc5aaa28b76b638fff63839`: unchanged
+`reduce_occurrences` calls in one catalog-order sweep with `with_params=True`,
+500 steps/pattern and a recorded seed. Four modules are downloaded and
+hash-checked, not vendored. QRisk's qubit-timeline counts and definition remain
+in its report; the shared scoped checker scores every exported circuit.
+See [version details](hardware-one-hour.md#qrisk-version-change). Historical
+pilot results remain tied to their original baseline revision.
 
 The QRisk adapter accepts a unitary body followed only by terminal
 measurements. It rejects barriers, interleaved effects and wildcard Rz
@@ -242,7 +248,7 @@ The primary metric is preregistered by the runner as TVD to the exact ideal
 distribution, with `TVD(original) - TVD(MLIRQ)` positive for improvement.
 Both neutral and harmful changes are retained. Local summaries aggregate
 repetitions within a circuit before bootstrapping circuits. Multi-window
-summaries resample windows, then circuit means within windows; they give no
+summaries resample windows and circuit IDs shared across windows; they give no
 cross-window interval for a single window. Shots are not treated as
 independent experimental repetitions. Missing jobs remain in the reported
 denominators. Use multiple independent windows and enough circuits before

@@ -1,6 +1,7 @@
 """Isolated baseline worker: every algorithm has the same wall-time cap."""
 import argparse
 import importlib.util
+import importlib
 import random
 import resource
 import sys
@@ -11,23 +12,34 @@ from qiskit.quantum_info import Operator
 from mlirq_qiskit import NativeCompiler, MitigationOptions, optimize_compiled_circuit
 from .common import ROOT, digest, load_circuit, read_json, save_circuit, write_json
 
-QRISK_REVISION = "c51b860505a06618371fd400f7da097c16689f01"
-QRISK_SHA256 = "1c21a1ceb379663fab72c2f55856c7059d64cc696712ef9fe31f063c40d9bc5f"
+QRISK_REVISION = "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+QRISK_FILES = {
+    "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+    "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a",
+    "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+    "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+}
 
 
 def load_qrisk():
-    path = ROOT / ".cache/qrisk/pattern_transform.py"
-    if not path.exists():
-        raise RuntimeError("Pinned baseline missing: run python scripts/fetch-qrisk.py")
-    if digest(path.read_bytes()) != QRISK_SHA256:
-        raise RuntimeError("Pinned QRisk baseline hash mismatch")
-    spec = importlib.util.spec_from_file_location("mlirq_pinned_qrisk", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    directory = ROOT / ".cache/qrisk-current"
+    for name, sha in QRISK_FILES.items():
+        path = directory / name
+        if not path.exists():
+            raise RuntimeError("Pinned baseline missing: run python scripts/fetch-qrisk.py")
+        if digest(path.read_bytes()) != sha:
+            raise RuntimeError(f"Pinned QRisk hash mismatch: {name}")
+    name = "mlirq_pinned_qrisk_current"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, directory / "__init__.py",
+                                                     submodule_search_locations=[str(directory)])
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+    return importlib.import_module(name + ".patterns")
 
 
-def qrisk_transform(circuit, catalog, backend):
+def qrisk_transform(circuit, catalog, backend, seed=0):
     # Preserve upstream behavior. Do not silently strip or reposition fences.
     terminal = False
     for item in circuit.data:
@@ -44,14 +56,20 @@ def qrisk_transform(circuit, catalog, backend):
         patterns.append([(g["gate"], tuple(g["qubits"]),
                           (round(g["angle"], 6),) if "angle" in g else ()) for g in pattern["gates"]])
     upstream = load_qrisk()
+    if any(len(upstream.pattern_components(p)) != 1 for p in patterns):
+        raise ValueError("QRisk timeline baseline requires connected patterns; no silent core extraction")
     def counts(value):
-        tokens = upstream._token_sequence(value)
-        return [len(upstream._find_pattern_occurrences(tokens, p)) for p in patterns]
+        return [upstream.count_occurrences(value, p, with_params=True) for p in patterns]
     before = counts(circuit)
-    output = upstream.disrupt_patterns(circuit, patterns)
-    return output, {"upstream_revision": QRISK_REVISION, "source_sha256": QRISK_SHA256,
+    output = circuit.copy()
+    for index, pattern in enumerate(patterns):
+        output = upstream.reduce_occurrences(output, pattern, seed=seed+index,
+                                              with_params=True, max_steps=500)[-1][1]
+    return output, {"upstream_revision": QRISK_REVISION, "source_sha256": QRISK_FILES,
                     "native_before": before, "native_after": counts(output),
-                    "native_definition": "global gate tokens; angles rounded to six decimals"}
+                    "seed": seed, "max_steps_per_pattern": 500,
+                    "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+                    "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True"}
 
 
 def random_legal(circuit, seed, attempts):
@@ -97,7 +115,7 @@ def main():
     if args.method == "qiskit":
         output, detail = circuit.copy(), {"kind": "compiled input; no additional pass"}
     elif args.method == "qrisk":
-        output, detail = qrisk_transform(circuit, catalog, config["backend_name"])
+        output, detail = qrisk_transform(circuit, catalog, config["backend_name"], seed=args.seed)
     elif args.method == "random":
         output, detail = random_legal(circuit, args.seed, config["random_attempts"])
     else:

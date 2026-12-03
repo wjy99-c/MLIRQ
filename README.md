@@ -181,6 +181,11 @@ inputs, baseline definitions and the user-operated hardware commands are in
 [the experiment guide](docs/experiments.md). Simulator results do not establish
 hardware improvement, and constructed fixtures are reported separately.
 
+For the reduced four-method hardware study, follow the
+[one-hour workflow](docs/hardware-one-hour.md). It includes local IBM account
+setup, an input-coverage check, one shared QPU budget and resumable execution.
+Coverage must pass before the runner prepares a submittable hardware plan.
+
 ```python
 from mlirq_qiskit import NativeCompiler, optimize_compiled_circuit
 
