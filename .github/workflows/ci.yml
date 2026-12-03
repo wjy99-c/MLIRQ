@@ -56,6 +56,9 @@ jobs:
           .venv/bin/python -m mlirq_qiskit.experiments.hardware prepare --offline --config results/four-arm-config.json --output hardware-runs/ci-four-arm
           .venv/bin/python -c 'import json; p=json.load(open("hardware-runs/ci-four-arm/plan.json")); assert all(set(b["order"]) == {"qiskit", "qrisk", "random", "mlirq"} for b in p["batches"])'
           .venv/bin/python -m mlirq_qiskit.experiments.hardware submit --output hardware-runs/ci-four-arm
+          for backend in ibm_fez ibm_marrakesh; do
+            .venv/bin/python -m mlirq_qiskit.experiments.pattern_benchmarks --backend "$backend" --search-seeds 1 --constructed-pairs 15 --mlirq-opt build/bin/mlirq-opt --output "results/pattern-benchmarks/$backend"
+          done
       - name: Preserve smoke artifacts
         if: always()
         uses: actions/upload-artifact@v4
