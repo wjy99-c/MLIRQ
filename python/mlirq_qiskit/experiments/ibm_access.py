@@ -56,6 +56,21 @@ def readiness(connection):
     return {"connected": True, "hardware_submitted": False, "backends": rows, "usage": usage}
 
 
+def safe_error(error):
+    """Keep exception types/status codes, never server messages or credential values."""
+    chain, seen = [], set()
+    current = error
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        row = {"type": type(current).__name__}
+        code = getattr(current, "code", getattr(current, "status_code", None))
+        if type(code) is int and 100 <= code <= 599:
+            row["http_status"] = code
+        chain.append(row)
+        current = current.__cause__ or current.__context__
+    return chain
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="ibm-readiness")
@@ -65,7 +80,8 @@ def main():
         report = readiness(connect())
     except Exception as error:
         # SDK exceptions may include account identifiers; print only their type.
-        report = {"connected": False, "hardware_submitted": False, "error_type": type(error).__name__}
+        report = {"connected": False, "hardware_submitted": False, "error_type": type(error).__name__,
+                  "error_chain": safe_error(error)}
         if isinstance(error, ValueError) and str(error).startswith(("Missing GitHub", "IBM_QUANTUM_CRN must")):
             report["configuration_error"] = str(error)
     write_json(output / "readiness.json", report)
