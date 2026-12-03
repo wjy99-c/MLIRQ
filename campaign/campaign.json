@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "campaign_id": "mlirq-mechanism-2026-12",
+  "budget_id": "a522ca6e14eb44db901682e58f85960a",
+  "backends": [
+    "ibm_fez",
+    "ibm_marrakesh"
+  ],
+  "code_revision": null,
+  "windows": {}
+}
