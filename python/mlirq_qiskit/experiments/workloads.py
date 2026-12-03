@@ -96,7 +96,12 @@ def cases(config, catalog, backend, *, input_dir=None, stress=False):
         if not paths:
             raise ValueError("Input directory contains no QPY circuits")
         for index, path in enumerate(paths):
-            yield Case(f"external-{index:04d}-{path.stem}", "external_compiled", load_circuit(path),
+            circuit = load_circuit(path)
+            tag = (circuit.metadata or {}).get("mlirq_benchmark", {})
+            group = tag.get("group", "external_compiled") if isinstance(tag, dict) else "external_compiled"
+            if group not in {"constructed_fixture", "catalog_conditioned_search"}:
+                group = "external_compiled"
+            yield Case(f"external-{index:04d}-{path.stem}", group, circuit,
                        config["seeds"][0], catalog)
     else:
         for family in config["families"]:

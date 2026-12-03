@@ -33,6 +33,11 @@ has at least one hour available: the Open Plan's 10 minutes per rolling
 
 ## 2. Check coverage without spending QPU time
 
+To generate explicitly labeled inputs containing catalog patterns, see
+[pattern benchmarks](pattern-benchmarks.md). That mechanism study uses its
+own configuration and preserves constructed-input labels; it does not fill
+the independent-workload quota below.
+
 The profile samples **15 initially matching circuits and 5 no-match controls
 per backend** using a fixed seed, before observing transformed outputs or
 hardware outcomes. Instruction-identical inputs are deduplicated, ignoring
