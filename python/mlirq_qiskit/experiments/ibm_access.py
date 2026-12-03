@@ -3,7 +3,9 @@ import argparse
 import json
 import logging
 import os
+import re
 from pathlib import Path
+from urllib.parse import urlparse
 from qiskit import QuantumCircuit
 from qiskit_ibm_runtime import QiskitRuntimeService
 from mlirq_qiskit import validate_target_instructions
@@ -63,9 +65,22 @@ def safe_error(error):
     while current is not None and id(current) not in seen:
         seen.add(id(current))
         row = {"type": type(current).__name__}
-        code = getattr(current, "code", getattr(current, "status_code", None))
+        code = getattr(current, "status_code", None)
+        if code is None:
+            code = getattr(current, "code", None)
         if type(code) is int and 100 <= code <= 599:
             row["http_status"] = code
+        message = str(getattr(current, "message", "") or "")
+        known_code = re.search(r"\bBXNIM\d{4}E\b", message)
+        if known_code:
+            row["ibm_error_code"] = known_code.group(0)
+        if ("api key" in message.lower() or "apikey" in message.lower()) and any(
+                word in message.lower() for word in ("not found", "could not be found", "invalid", "not valid")):
+            row["category"] = "api_key_rejected"
+        response = getattr(current, "http_response", None)
+        host = urlparse(getattr(response, "url", "") or "").hostname
+        if host == "iam.cloud.ibm.com":
+            row["stage"] = "IBM_IAM_authentication"
         chain.append(row)
         current = current.__cause__ or current.__context__
     return chain
