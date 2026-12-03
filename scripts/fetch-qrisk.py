@@ -1,16 +1,27 @@
 #!/usr/bin/env python3
-"""Download the pinned upstream baseline unchanged; never execute at download."""
+"""Download four unchanged, hash-checked modules; never execute downloaded code."""
 import hashlib
 from pathlib import Path
 import urllib.request
+import sys
 
-REVISION = "c51b860505a06618371fd400f7da097c16689f01"
-SHA256 = "1c21a1ceb379663fab72c2f55856c7059d64cc696712ef9fe31f063c40d9bc5f"
-URL = f"https://raw.githubusercontent.com/qzydustin/qrisk/{REVISION}/quantum/pattern_transform.py"
-destination = Path(__file__).resolve().parents[1] / ".cache/qrisk/pattern_transform.py"
-data = urllib.request.urlopen(URL, timeout=60).read()
-if hashlib.sha256(data).hexdigest() != SHA256:
-    raise SystemExit("Upstream source hash mismatch; baseline not installed")
-destination.parent.mkdir(parents=True, exist_ok=True)
-destination.write_bytes(data)
-print(f"Downloaded QRisk {REVISION} to {destination}")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "python"))
+from mlirq_qiskit.experiments.baselines import QRISK_REVISION, QRISK_FILES
+
+destination = ROOT / ".cache/qrisk-current"
+downloaded = {}
+for name, expected in QRISK_FILES.items():
+    existing = destination / name
+    if existing.exists() and hashlib.sha256(existing.read_bytes()).hexdigest() == expected:
+        downloaded[name] = existing.read_bytes()
+        continue
+    url = f"https://raw.githubusercontent.com/qzydustin/qrisk/{QRISK_REVISION}/qrisk/{name}"
+    data = urllib.request.urlopen(url, timeout=60).read()
+    if hashlib.sha256(data).hexdigest() != expected:
+        raise SystemExit(f"Upstream source hash mismatch: {name}; baseline not installed")
+    downloaded[name] = data
+destination.mkdir(parents=True, exist_ok=True)
+for name, data in downloaded.items():
+    (destination / name).write_bytes(data)
+print(f"Verified QRisk {QRISK_REVISION} at {destination}")

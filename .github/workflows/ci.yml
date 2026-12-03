@@ -31,6 +31,7 @@ jobs:
           .venv/bin/python -m pip wheel --no-deps --wheel-dir dist .
           .venv/bin/python test/check_wheel.py dist/mlirq_qiskit-*.whl
           .venv/bin/python -m pip install dist/mlirq_qiskit-*.whl "qiskit==${{ matrix.qiskit }}" "qiskit-aer==0.17.2" "qiskit-ibm-runtime==0.47.0"
+          .venv/bin/python scripts/fetch-qrisk.py
       - name: Qiskit import, export, and native bridge
         env:
           MLIRQ_OPT: ${{ github.workspace }}/build/bin/mlirq-opt
@@ -51,6 +52,10 @@ jobs:
           scripts/run-rq4.sh --limit 1 --shots 128 --output results/ci-rq4
           .venv/bin/python -m mlirq_qiskit.experiments.hardware prepare --offline --output hardware-runs/ci
           .venv/bin/python -m mlirq_qiskit.experiments.hardware submit --output hardware-runs/ci
+          .venv/bin/python -c 'import json; c=json.load(open("experiments/configs/smoke.json")); c.update(hardware_methods=["qiskit", "qrisk", "random", "mlirq"], fixture_repetitions=[], families=["ghz"], widths=[2], depths=[1], seeds=[17], repeats=1, shots=128); json.dump(c, open("results/four-arm-config.json", "w"))'
+          .venv/bin/python -m mlirq_qiskit.experiments.hardware prepare --offline --config results/four-arm-config.json --output hardware-runs/ci-four-arm
+          .venv/bin/python -c 'import json; p=json.load(open("hardware-runs/ci-four-arm/plan.json")); assert all(set(b["order"]) == {"qiskit", "qrisk", "random", "mlirq"} for b in p["batches"])'
+          .venv/bin/python -m mlirq_qiskit.experiments.hardware submit --output hardware-runs/ci-four-arm
       - name: Preserve smoke artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -59,3 +64,4 @@ jobs:
           path: |
             results/
             hardware-runs/ci/
+            hardware-runs/ci-four-arm/
