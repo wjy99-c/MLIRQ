@@ -1,0 +1,147 @@
+{
+  "batch": 20,
+  "budget_key": "mlirq-cfe1c2998f5144c7:20",
+  "case": "external-0010-positive-005",
+  "counts": {
+    "mlirq": {
+      "00": 77,
+      "01": 433,
+      "10": 345,
+      "11": 3241
+    },
+    "qiskit": {
+      "00": 69,
+      "01": 410,
+      "10": 360,
+      "11": 3257
+    },
+    "qrisk": {
+      "00": 89,
+      "01": 450,
+      "10": 331,
+      "11": 3226
+    },
+    "random": {
+      "00": 68,
+      "01": 423,
+      "10": 330,
+      "11": 3275
+    }
+  },
+  "estimated_qpu_seconds": 6.190961664,
+  "group": "constructed_fixture",
+  "improvement_vs_qiskit": {
+    "mlirq": -0.00390625,
+    "qrisk": -0.007568359375,
+    "random": 0.00439453125
+  },
+  "job_id": "dc972286hquc73a5iad0",
+  "job_metadata": {
+    "execution": {
+      "execution_spans": "ExecutionSpans([DoubleSliceSpan(<start='2026-12-04 07:51:55', stop='2026-12-04 07:52:01', size=16384>)])"
+    },
+    "version": 2
+  },
+  "job_metrics": {
+    "bss": {
+      "seconds": 6
+    },
+    "caller": "qiskit_ibm_runtime~sampler.py",
+    "qiskit_version": "qiskit_ibm_runtime-0.47.0,qiskit-2.5.2*,qiskit_aer-0.17.2",
+    "timestamps": {
+      "created": "2026-12-04T07:51:37.953848Z",
+      "finished": "2026-12-04T07:52:02.560686Z",
+      "running": "2026-12-04T07:51:39.564204Z"
+    },
+    "usage": {
+      "quantum_seconds": 6,
+      "seconds": 6,
+      "status": "complete"
+    }
+  },
+  "max_execution_time": 20,
+  "order": [
+    "qiskit",
+    "mlirq",
+    "qrisk",
+    "random"
+  ],
+  "order_seed": 149077505,
+  "pattern_stratum": "matching",
+  "pub_metadata": [
+    {
+      "circuit_metadata": {
+        "mlirq_benchmark": {
+          "construction": "Compiled contexts surrounding an explicitly inserted native motif",
+          "group": "constructed_fixture",
+          "pattern_id": "qrisk-ibm_fez-6830ed7d9cfa6fc5",
+          "repetitions": 4,
+          "seed": 1005
+        }
+      },
+      "compilation": {
+        "scheduler_timing": null,
+        "stretch_values": null
+      }
+    },
+    {
+      "circuit_metadata": {
+        "mlirq_benchmark": {
+          "construction": "Compiled contexts surrounding an explicitly inserted native motif",
+          "group": "constructed_fixture",
+          "pattern_id": "qrisk-ibm_fez-6830ed7d9cfa6fc5",
+          "repetitions": 4,
+          "seed": 1005
+        }
+      },
+      "compilation": {
+        "scheduler_timing": null,
+        "stretch_values": null
+      }
+    },
+    {
+      "circuit_metadata": {
+        "mlirq_benchmark": {
+          "construction": "Compiled contexts surrounding an explicitly inserted native motif",
+          "group": "constructed_fixture",
+          "pattern_id": "qrisk-ibm_fez-6830ed7d9cfa6fc5",
+          "repetitions": 4,
+          "seed": 1005
+        }
+      },
+      "compilation": {
+        "scheduler_timing": null,
+        "stretch_values": null
+      }
+    },
+    {
+      "circuit_metadata": {
+        "mlirq_benchmark": {
+          "construction": "Compiled contexts surrounding an explicitly inserted native motif",
+          "group": "constructed_fixture",
+          "pattern_id": "qrisk-ibm_fez-6830ed7d9cfa6fc5",
+          "repetitions": 4,
+          "seed": 1005
+        }
+      },
+      "compilation": {
+        "scheduler_timing": null,
+        "stretch_values": null
+      }
+    }
+  ],
+  "remote_status": "DONE",
+  "repeat": 0,
+  "started_utc": "2026-12-04T07:51:36.061420+00:00",
+  "state": "submitted",
+  "tvd_after": 0.07424409006515031,
+  "tvd_before": 0.07033784006515031,
+  "tvd_by_method": {
+    "mlirq": 0.07424409006515031,
+    "qiskit": 0.07033784006515031,
+    "qrisk": 0.07790619944015031,
+    "random": 0.06594330881515031
+  },
+  "tvd_improvement": -0.00390625,
+  "window_label": "w1"
+}
