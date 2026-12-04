@@ -7,6 +7,10 @@ on available matching circuits and measured QPU usage.
 
 ## 1. Install and connect locally
 
+Prefer running entirely in the browser? Use the
+[GitHub-hosted hardware workflow](cloud-hardware.md) with repository Secrets;
+no local Python or LLVM installation is needed.
+
 Follow [the experiment setup](experiments.md#install-once) for LLVM/MLIR 18 and
 the pinned Python dependencies. On your trusted computer/workstation:
 

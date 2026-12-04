@@ -35,6 +35,9 @@ def plan_lock(output):
 
 
 def service(args):
+    connection = getattr(args, "runtime_service", None)
+    if connection is not None:
+        return connection
     from qiskit_ibm_runtime import QiskitRuntimeService
     # Uses the user's saved account. Never reads or prints its token.
     return QiskitRuntimeService(name=args.account_name) if args.account_name else QiskitRuntimeService()
@@ -322,6 +325,9 @@ def submit(args):
             # are never retried automatically (which could duplicate paid jobs).
             batch.update(state="submission_started", started_utc=datetime.now(timezone.utc).isoformat())
             write_json(output / "plan.json", plan)
+            checkpoint = getattr(args, "checkpoint", None)
+            if checkpoint:
+                checkpoint()  # Cloud runs must durably save reservations BEFORE paid I/O.
             job = sampler.run(circuits, shots=plan["shots_per_pub"])
             batch.update(state="submitted", job_id=job.job_id())
             write_json(output / "plan.json", plan)
@@ -330,6 +336,8 @@ def submit(args):
             record = read_json(output / "manifest.json")
             record["hardware_submitted"] = True
             write_json(output / "manifest.json", record)
+            if checkpoint:
+                checkpoint()
             submitted += 1
             print(json.dumps({"batch": batch["batch"], "job_id": batch["job_id"]}), flush=True)
         return submitted

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "campaign_id": "mlirq-mechanism-2026-12",
+  "state_branch": "mlirq-hardware-state",
+  "backends": [
+    "ibm_fez",
+    "ibm_marrakesh"
+  ],
+  "limit_seconds": 3600,
+  "reserve_seconds": 600,
+  "budget_id": "a522ca6e14eb44db901682e58f85960a"
+}
