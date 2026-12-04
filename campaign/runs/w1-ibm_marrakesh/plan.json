@@ -440,9 +440,11 @@
     },
     {
       "batch": 10,
+      "budget_key": "mlirq-e409857eaeb94f09:10",
       "case": "external-0005-positive-000",
       "estimated_qpu_seconds": 6.237164544000002,
       "job_id": null,
+      "max_execution_time": 20,
       "order": [
         "mlirq",
         "qrisk",
@@ -451,7 +453,8 @@
       ],
       "order_seed": 206966256,
       "repeat": 0,
-      "state": "prepared"
+      "started_utc": "2026-12-04T07:54:19.732549+00:00",
+      "state": "submission_started"
     },
     {
       "batch": 16,

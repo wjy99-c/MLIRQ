@@ -16,7 +16,7 @@
       "run_id": "mlirq-cfe1c2998f5144c7"
     },
     "mlirq-cfe1c2998f5144c7:10": {
-      "actual_seconds": null,
+      "actual_seconds": 6.0,
       "backend": "ibm_fez",
       "job_id": "dc9731a47qes73bj4hvg",
       "reserved_seconds": 20,
@@ -51,7 +51,7 @@
       "run_id": "mlirq-cfe1c2998f5144c7"
     },
     "mlirq-cfe1c2998f5144c7:16": {
-      "actual_seconds": null,
+      "actual_seconds": 6.0,
       "backend": "ibm_fez",
       "job_id": "dc973286hquc73a5iblg",
       "reserved_seconds": 20,
@@ -236,6 +236,13 @@
       "actual_seconds": 7.0,
       "backend": "ibm_marrakesh",
       "job_id": "dc97164o36ts73d260bg",
+      "reserved_seconds": 20,
+      "run_id": "mlirq-e409857eaeb94f09"
+    },
+    "mlirq-e409857eaeb94f09:10": {
+      "actual_seconds": null,
+      "backend": "ibm_marrakesh",
+      "job_id": null,
       "reserved_seconds": 20,
       "run_id": "mlirq-e409857eaeb94f09"
     },
