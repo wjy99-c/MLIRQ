@@ -16,11 +16,18 @@
       "run_id": "mlirq-cfe1c2998f5144c7"
     },
     "mlirq-cfe1c2998f5144c7:9": {
-      "actual_seconds": null,
+      "actual_seconds": 0.0,
       "backend": "ibm_fez",
       "job_id": "dc970b86hquc73a5i830",
       "reserved_seconds": 20,
       "run_id": "mlirq-cfe1c2998f5144c7"
+    },
+    "mlirq-e409857eaeb94f09:9": {
+      "actual_seconds": null,
+      "backend": "ibm_marrakesh",
+      "job_id": null,
+      "reserved_seconds": 20,
+      "run_id": "mlirq-e409857eaeb94f09"
     }
   },
   "limit_seconds": 3600,
