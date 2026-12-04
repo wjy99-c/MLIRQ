@@ -741,7 +741,7 @@
       "budget_key": "mlirq-cfe1c2998f5144c7:33",
       "case": "external-0016-positive-011",
       "estimated_qpu_seconds": 6.190961664,
-      "job_id": null,
+      "job_id": "dc9745so36ts73d2649g",
       "max_execution_time": 20,
       "order": [
         "random",
@@ -752,7 +752,7 @@
       "order_seed": 19156879,
       "repeat": 1,
       "started_utc": "2026-12-04T07:56:06.208310+00:00",
-      "state": "submission_started"
+      "state": "submitted"
     }
   ],
   "budget_file": "/home/runner/work/MLIRQ/MLIRQ/cloud-state/campaign/budget.json",
