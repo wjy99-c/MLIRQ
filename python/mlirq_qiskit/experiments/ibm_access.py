@@ -70,7 +70,9 @@ def safe_error(error):
             code = getattr(current, "code", None)
         if type(code) is int and 100 <= code <= 599:
             row["http_status"] = code
-        message = str(getattr(current, "message", "") or "")
+        message = str(getattr(current, "message", "") or str(current))
+        if "does not have access" in message.lower() and "instance" in message.lower():
+            row["category"] = "instance_not_accessible_to_api_key"
         known_code = re.search(r"\bBXNIM\d{4}E\b", message)
         if known_code:
             row["ibm_error_code"] = known_code.group(0)

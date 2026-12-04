@@ -132,6 +132,10 @@ class CloudTests(unittest.TestCase):
         self.assertNotIn('private-account-data',encoded)
         self.assertIn('api_key_rejected',encoded)
         self.assertIn('400',encoded)
+        error=ValueError('The account does not have access to the instance crn:private-instance')
+        encoded=json.dumps(safe_error(error))
+        self.assertIn('instance_not_accessible_to_api_key',encoded)
+        self.assertNotIn('crn:private-instance',encoded)
 
     def test_collect_is_read_only_and_pilot_resume_never_buys_a_second_pilot(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -176,6 +180,13 @@ class CloudTests(unittest.TestCase):
                 cloud.execute(args,store,MagicMock(),config)
                 self.assertEqual(len(accepted),80)
                 self.assertEqual(read_json(folder/'campaign.json')['windows']['w1']['status'],'complete')
+                completed=read_json(folder/'campaign.json')['windows']['w1']['completed_utc']
+                args.mode='collect'
+                cloud.execute(args,store,MagicMock(),config)
+                self.assertEqual(len(accepted),80)
+                record=read_json(folder/'campaign.json')['windows']['w1']
+                self.assertEqual(record['status'],'complete')
+                self.assertEqual(record['completed_utc'],completed)
 
 
 if __name__ == '__main__':

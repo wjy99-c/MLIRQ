@@ -174,7 +174,8 @@ def execute(args, store, connection, config):
         if any(set(b["order"]) != {"qiskit", "qrisk", "random", "mlirq"} for b in plan["batches"]):
             raise CloudError("Not all four methods passed preparation; inspect baseline status before spending hardware time")
         runs.append(run)
-    campaign["windows"][args.window]["status"] = "prepared"
+    if campaign["windows"][args.window]["status"] != "complete":
+        campaign["windows"][args.window]["status"] = "prepared"
     write_json(folder / "campaign.json", campaign)
     store.checkpoint()  # BOTH backend plans and all inputs exist remotely before any paid job.
 
@@ -188,17 +189,17 @@ def execute(args, store, connection, config):
         ledger = Ledger(folder / "budget.json")
         write_json(folder / "usage-summary.json", ledger.summary())
         store.checkpoint()
-        if args.mode == "collect":
-            print("Collected available results without submitting jobs.")
-            return
-        if any(b["state"] == "failed" for p in plans for b in p["batches"]):
-            raise CloudError("A hardware job failed; saved results and charges are retained. No automatic paid retry.")
         if all(b["state"] == "collected" for p in plans for b in p["batches"]):
             campaign["windows"][args.window]["status"] = "complete"
             campaign["windows"][args.window].setdefault("completed_utc", datetime.now(timezone.utc).isoformat())
             write_json(folder / "campaign.json", campaign)
             store.checkpoint()
             return
+        if args.mode == "collect":
+            print("Collected available results without submitting jobs.")
+            return
+        if any(b["state"] == "failed" for p in plans for b in p["batches"]):
+            raise CloudError("A hardware job failed; saved results and charges are retained. No automatic paid retry.")
         if time.monotonic() >= stop_at:
             print("Paused at the wall-time limit. Run the same window again to resume; pending jobs stay reserved.")
             return
