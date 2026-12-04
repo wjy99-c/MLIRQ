@@ -29,6 +29,27 @@ each job an execution-time cap. IBM timeout enforcement is approximate;
 this is a one-hour target, not an exact billing guarantee. Unrelated jobs are
 not included. The account must have sufficient IBM allocation.
 
+An independent **IBM remaining quota guard** protects a 50-minute remaining
+allocation floor on the instance selected by `IBM_QUANTUM_CRN`. It starts on
+hardware workflow `in_progress` events (including reruns). The initial deployment
+also attaches to run `47291595460`; a manual guard run can target another hardware
+workflow ID. The guard submits no QPU work and does not modify the pinned study.
+It checks IBM usage after each 30-second wait, subtracts outstanding reservations,
+and allows for a whole next submission wave plus a two-minute cancellation margin.
+It can therefore stop earlier than 50 minutes. A missing usage reading also
+stops admission by cancelling the producer workflow. It then requests cancellation
+of unfinished IBM jobs with exact campaign and batch tags, rechecks terminal
+status, and saves any finished results the interrupted collector did not retrieve.
+Unrelated IBM jobs are never cancelled. Provider accounting lag, API outages and
+cancellation latency mean this is not an exact billing cutoff guarantee.
+
+Live guard readings are recorded separately on branch `mlirq-usage-guard` at
+`runs/<hardware-workflow-run-id>.json`, with UTC timestamps. Guard recovery files
+are also uploaded as an `ibm-quota-guard-...` artifact. A guard setup failure is
+not protection: check that the guard reaches its monitoring step. A stopped
+campaign must be reviewed before resumption; do not repeatedly rerun it against
+the same low quota.
+
 Before **each** paid request, the reservation, circuits and `submission_started`
 state must be committed and successfully pushed to the state branch. Returned
 job IDs are checkpointed immediately. If the runner disappears between sending
