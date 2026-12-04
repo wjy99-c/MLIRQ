@@ -15,9 +15,10 @@
         "mlirq"
       ],
       "order_seed": 2122907833,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-04T07:47:55.117444+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 24,
@@ -33,9 +34,10 @@
         "mlirq"
       ],
       "order_seed": 76455813,
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-04T07:47:59.628467+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 30,
@@ -51,9 +53,10 @@
         "mlirq"
       ],
       "order_seed": 557183626,
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-04T07:48:03.610362+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 14,
