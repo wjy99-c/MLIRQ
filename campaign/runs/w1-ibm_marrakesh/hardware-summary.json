@@ -1,0 +1,1674 @@
+{
+  "baseline_status": {
+    "external-0000-control-000": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            1
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1584293966,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.3313780835463605e-16,
+          "ideal_tvd": 0.0,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.815293733502696e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213438464
+        },
+        "output_sha256": "90f549ea25f2399ebdcc3f1d9f5defb221879f41783835416d53185e63089ec0",
+        "status": "ok",
+        "wall_seconds": 0.00313622400000213
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 489,
+          "attempt_budget": 1000,
+          "seed": 1584293966,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 5.551829563955455e-16,
+          "ideal_tvd": 1.0755285551056204e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.775166431889533e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213438464
+        },
+        "output_sha256": "7178db5fb3a7a2f8269ee591906dbf7f10c954309b37a1052ad76d355eb8f93d",
+        "status": "ok",
+        "wall_seconds": 0.35820849299997803
+      }
+    },
+    "external-0001-control-001": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            2
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1428538898,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 6.66164549591372e-16,
+          "ideal_tvd": 2.0122792321330962e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 4.577566798522237e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213438464
+        },
+        "output_sha256": "98e1e40c9a6b831a1ffd2f048f1d39ee1db9b74508a3aabf221c165ec93fd086",
+        "status": "ok",
+        "wall_seconds": 0.0038202160000082586
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 494,
+          "attempt_budget": 1000,
+          "seed": 1428538898,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.9425192906846043e-16,
+          "ideal_tvd": 2.3592239273284576e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.3422138886441676e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213438464
+        },
+        "output_sha256": "851442c1cf7223212f36a102899278b8318c56085e594dfa04903537239fb882",
+        "status": "ok",
+        "wall_seconds": 0.35669631199999685
+      }
+    },
+    "external-0002-control-002": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            4
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1658955527,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 5.551768319749754e-16,
+          "ideal_tvd": 7.28583859910259e-17,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 4.335559509131367e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213495808
+        },
+        "output_sha256": "e7af3d11adae0394d81a045537415d5f760f713d2d1990a911cdff8ab138bbfb",
+        "status": "ok",
+        "wall_seconds": 0.005415464999998676
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 530,
+          "attempt_budget": 1000,
+          "seed": 1658955527,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 4.184101240945297e-16,
+          "ideal_tvd": 3.469446951953614e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 4.518280359883027e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213495808
+        },
+        "output_sha256": "cdda8a04dcead14da5bc4e7083cb7f0669bc186c0085dca73716b3c21490ca54",
+        "status": "ok",
+        "wall_seconds": 0.3664840739999988
+      }
+    },
+    "external-0003-control-003": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            1
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 652747168,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 0.0,
+          "ideal_tvd": 0.0,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 0.0,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213626880
+        },
+        "output_sha256": "ae45166c5a9dc2da84ca453729c37a2b8be8525543ab8100abfc5626202dcd87",
+        "status": "ok",
+        "wall_seconds": 0.003094302999983256
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 492,
+          "attempt_budget": 1000,
+          "seed": 652747168,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 2.775621489902769e-16,
+          "ideal_tvd": 3.469446951953614e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.7755575615628914e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213626880
+        },
+        "output_sha256": "8e05b25482ecd9fceff305c7ed969201efbc2be475f6572a63d177fa60c39bda",
+        "status": "ok",
+        "wall_seconds": 0.34613685100001135
+      }
+    },
+    "external-0004-control-004": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            2
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1297298023,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 2.7755681117938857e-16,
+          "ideal_tvd": 1.0408340855860843e-17,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.482534153247273e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213626880
+        },
+        "output_sha256": "adb548ca2f92ef972fa36da1b877570ca01412c8fc7fb83ef178bf52fbee964a",
+        "status": "ok",
+        "wall_seconds": 0.003748180999991746
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 564,
+          "attempt_budget": 1000,
+          "seed": 1297298023,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.1401849173675503e-16,
+          "ideal_tvd": 1.7694179454963432e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.64275408404521e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213626880
+        },
+        "output_sha256": "0109e8d83568d2ae1455732dc52cfa2543e18cb523d8d1deb27cd3c8ee23a1be",
+        "status": "ok",
+        "wall_seconds": 0.36555389599999444
+      }
+    },
+    "external-0005-positive-000": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            1
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1694667800,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.3313780835463605e-16,
+          "ideal_tvd": 0.0,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.815293733502696e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213692416
+        },
+        "output_sha256": "9a99be002cda2fa4a0c6bee342be28e2b9b71d52f8322485d7ec76abf01403b8",
+        "status": "ok",
+        "wall_seconds": 0.003134824999989405
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 501,
+          "attempt_budget": 1000,
+          "seed": 1694667800,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 2.5066604164831255e-16,
+          "ideal_tvd": 8.109832250191573e-17,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.6945789820192466e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213692416
+        },
+        "output_sha256": "1755eef2ffd8d827b9afee7ee3d4acb1a9818a9e8cbdb107c35e515e999a3da7",
+        "status": "ok",
+        "wall_seconds": 0.3486600420000059
+      }
+    },
+    "external-0006-positive-001": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            2
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 238798720,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.330670167584293e-16,
+          "ideal_tvd": 1.942890293094024e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.618455766672135e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213692416
+        },
+        "output_sha256": "5ff1f479ef6ad89a07e01a9d40856063eb1fbf083e93e5309c6d11d90358fd53",
+        "status": "ok",
+        "wall_seconds": 0.0037570579999908205
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 560,
+          "attempt_budget": 1000,
+          "seed": 238798720,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 8.881784315923675e-16,
+          "ideal_tvd": 3.5388358909926865e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 5.578801654593729e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213692416
+        },
+        "output_sha256": "8f8e87656ab8a339a90ecfa0083a91e4ba87ac8d714375ff25c17fb1c2a299d0",
+        "status": "ok",
+        "wall_seconds": 0.3674045190000186
+      }
+    },
+    "external-0007-positive-002": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            4
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 775510124,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 8.326686759001687e-16,
+          "ideal_tvd": 1.942890293094024e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 6.206335383118183e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "79cc7c4d3176d14300b2e39f749004e2898bcbd17d5f8cfed1e995885b75cd2f",
+        "status": "ok",
+        "wall_seconds": 0.005266279000011309
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 550,
+          "attempt_budget": 1000,
+          "seed": 775510124,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 5.551222695573456e-16,
+          "ideal_tvd": 2.1163626406917047e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 4.47545209131181e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "93a81844835ed5c4028be62b8422b56a893968a8232a7a7e13bf581d3da3417a",
+        "status": "ok",
+        "wall_seconds": 0.369046725000004
+      }
+    },
+    "external-0008-positive-003": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            1
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 915438662,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.3309002265721687e-16,
+          "ideal_tvd": 2.5673907444456745e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.5327080320384943e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "ae45166c5a9dc2da84ca453729c37a2b8be8525543ab8100abfc5626202dcd87",
+        "status": "ok",
+        "wall_seconds": 0.003200929999991331
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 528,
+          "attempt_budget": 1000,
+          "seed": 915438662,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 4.441065776736859e-16,
+          "ideal_tvd": 7.632783294297951e-17,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.510833468576701e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "c8dbcc3cce5b69ab95f9c061e9fa2e365cf1be0d0e6305c3d943a1e0172439a4",
+        "status": "ok",
+        "wall_seconds": 0.354232560000014
+      }
+    },
+    "external-0009-positive-004": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            2
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1248774503,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.3306706700472156e-16,
+          "ideal_tvd": 2.0816681711721685e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.3335590258932494e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "be4f4bb869f6e3c092348ef4ea588dc71038bd3e99d3f7159c5465dea4f28f26",
+        "status": "ok",
+        "wall_seconds": 0.003779667999992853
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 532,
+          "attempt_budget": 1000,
+          "seed": 1248774503,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 6.661525339602793e-16,
+          "ideal_tvd": 4.3368086899420177e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 4.440892098500626e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "453665dccf2e3d1cbc64e4cda6d46a21a2f7c528d60b30ba2922f4e0696703df",
+        "status": "ok",
+        "wall_seconds": 0.36071137199999725
+      }
+    },
+    "external-0010-positive-005": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            4
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1253930145,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.3318171953003405e-16,
+          "ideal_tvd": 1.5005358067199381e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.0014830212433607e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "b5ca34df0dd79d308cf809252f30f15a2bbace829c0617109244974f8c5d9bfb",
+        "status": "ok",
+        "wall_seconds": 0.005351259999997637
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 562,
+          "attempt_budget": 1000,
+          "seed": 1253930145,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 9.992051873602748e-16,
+          "ideal_tvd": 3.8033812210791496e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 5.661048867003677e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "78646d97ee8fc101e6f8ed1779091e1aa7c2c4903ffa62aeb9845d133da39884",
+        "status": "ok",
+        "wall_seconds": 0.3700672660000066
+      }
+    },
+    "external-0011-positive-006": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            1
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1267313660,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 2.2205193808563522e-16,
+          "ideal_tvd": 4.510281037539698e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.0014830212433607e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "ce5fef3a4b6d26c01ff2205c7abd58637a065e8b719f1573f3843c537d443004",
+        "status": "ok",
+        "wall_seconds": 0.003113469999988183
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 505,
+          "attempt_budget": 1000,
+          "seed": 1267313660,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 6.662472040698943e-16,
+          "ideal_tvd": 4.649058915617843e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 5.003707553108401e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "a0569df2aadc1f07d10ed6436e512c7861cca40f491a0d56d02f3d96ac0c1e0b",
+        "status": "ok",
+        "wall_seconds": 0.35358092099997407
+      }
+    },
+    "external-0012-positive-007": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            2
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 712922700,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.886535585213705e-16,
+          "ideal_tvd": 5.551115123125783e-17,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.1401849173675503e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "f60a6ee8e5c447fb19172ba06dc3352b9ed64feae5920ec6e8064b0be142624f",
+        "status": "ok",
+        "wall_seconds": 0.0038127840000186097
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 528,
+          "attempt_budget": 1000,
+          "seed": 712922700,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 4.996666674747523e-16,
+          "ideal_tvd": 2.931682674400804e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.608224830031759e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "71ac8d408a39a333e0895986b98621918fd6394b09017998a513c719d69acbdd",
+        "status": "ok",
+        "wall_seconds": 0.3532557249999968
+      }
+    },
+    "external-0013-positive-008": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            4
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1905695259,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 4.444211602481312e-16,
+          "ideal_tvd": 4.3368086899420177e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 4.506008925723787e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "ad54b384870a47958efce9cb1478fd924d685ce2f6303161e4a213873d9c3f56",
+        "status": "ok",
+        "wall_seconds": 0.005440246999995679
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 536,
+          "attempt_budget": 1000,
+          "seed": 1905695259,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 4.443103114844782e-16,
+          "ideal_tvd": 1.1796119636642288e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.9504581591051765e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "df2a789f480a0ba947b8200fbc6b7361a9a40111a119486551b387e2d2990ee3",
+        "status": "ok",
+        "wall_seconds": 0.40422594900002196
+      }
+    },
+    "external-0014-positive-009": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            1
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 342491476,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 0.0,
+          "ideal_tvd": 0.0,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 0.0,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "fd478c0b3263ab768be9b07768bd973f7185e04e9dc15e5bd7e41524eb7905b5",
+        "status": "ok",
+        "wall_seconds": 0.0030744540000000598
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 533,
+          "attempt_budget": 1000,
+          "seed": 342491476,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 2.775896527004964e-16,
+          "ideal_tvd": 1.8041124150158794e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.7894008272968645e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "e626e93c47add20f854361929d1aaf32d90bd3a559821200081412b1f5980fd4",
+        "status": "ok",
+        "wall_seconds": 0.35097029099998167
+      }
+    },
+    "external-0015-positive-010": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            2
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 635455555,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.88803098851945e-16,
+          "ideal_tvd": 1.942890293094024e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.482534153247273e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "b8ff8633d3439d094ff723619c8d80e314b2a524726943406da7841d9f32266c",
+        "status": "ok",
+        "wall_seconds": 0.003704517999977952
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 557,
+          "attempt_budget": 1000,
+          "seed": 635455555,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.002224531865041e-16,
+          "ideal_tvd": 2.220446049250313e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.7470027081099033e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "d49e817c2d785d08dff0bb6e4193fb5a962e6129599e92fd1a2205935b1b5cfc",
+        "status": "ok",
+        "wall_seconds": 0.35995469399998115
+      }
+    },
+    "external-0016-positive-011": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            4
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1959595008,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.345273782981758e-16,
+          "ideal_tvd": 1.5612511283791264e-17,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 4.0412728104402656e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "a93e47ed9dac964409c585af4d2d0583b3da5e03795d0d72a6340c676e0f2911",
+        "status": "ok",
+        "wall_seconds": 0.005351098999994974
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 574,
+          "attempt_budget": 1000,
+          "seed": 1959595008,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.3313142459955783e-16,
+          "ideal_tvd": 1.0234868508263162e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.376611507232129e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "326a2520561e50c4a65d5a6484161b216475e5b2fd3219f94d6a519ebfdd1307",
+        "status": "ok",
+        "wall_seconds": 0.36851157600000306
+      }
+    },
+    "external-0017-positive-012": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            1
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 2112681024,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 4.446034450317536e-16,
+          "ideal_tvd": 1.6805133673525319e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.7755575615628914e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "2b044f809acef2000c195ba7eddd4d06883cd6620a2cd3445e457e237161c021",
+        "status": "ok",
+        "wall_seconds": 0.003098292999993646
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 539,
+          "attempt_budget": 1000,
+          "seed": 2112681024,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.888561335049178e-16,
+          "ideal_tvd": 3.0769657655138616e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.9893669801409083e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "726914b9d9645ba31349e73537d8b7ee729254ed4981d71b0945cb4a1fa712eb",
+        "status": "ok",
+        "wall_seconds": 0.3644173360000025
+      }
+    },
+    "external-0018-positive-013": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            2
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1525634061,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.3309246173553965e-16,
+          "ideal_tvd": 2.5673907444456745e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 2.7755575615628914e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "8777581f46c615ba05d9529c42c7309342a963efd6f2d4ae3860132941c406ac",
+        "status": "ok",
+        "wall_seconds": 0.003879777000008744
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 549,
+          "attempt_budget": 1000,
+          "seed": 1525634061,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 5.551119607476754e-16,
+          "ideal_tvd": 9.71445146547012e-17,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.433175098891678e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "897f41076b382127ff2407fe5a5e0f0f97974cd516d5d87160dc5498203af112",
+        "status": "ok",
+        "wall_seconds": 0.3584921359999953
+      }
+    },
+    "external-0019-positive-014": {
+      "mlirq": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "status": "ok"
+      },
+      "qiskit": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "status": "ok"
+      },
+      "qrisk": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+          "max_steps_per_pattern": 500,
+          "native_after": [
+            0
+          ],
+          "native_before": [
+            4
+          ],
+          "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+          "seed": 1407932557,
+          "source_sha256": {
+            "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+            "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+            "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+            "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+          },
+          "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 3.885814610819057e-16,
+          "ideal_tvd": 1.474514954580286e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 3.433175098891678e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "35d43be9aadecc089b8d250ec21bb9115901f46229a809e5da6fb8c788ed6cfd",
+        "status": "ok",
+        "wall_seconds": 0.005310154000000011
+      },
+      "random": {
+        "common_counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "detail": {
+          "accepted_adjacent_swaps": 523,
+          "attempt_budget": 1000,
+          "seed": 1407932557,
+          "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+        },
+        "equivalence": {
+          "active_qubits": 2,
+          "full_instrument_max_error": 6.661342544785385e-16,
+          "ideal_tvd": 2.237793284010081e-16,
+          "instrument_qubit_limit": 4,
+          "metadata_preserved": true,
+          "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+          "phase_sensitive_max_error": 5.578801654593729e-16,
+          "status": "passed"
+        },
+        "memory": {
+          "native_child_peak_rss_bytes": 0,
+          "worker_peak_rss_bytes": 213925888
+        },
+        "output_sha256": "57a6300c758bdc954132fe26b9ff949bd84b21faebd09ff1c95fcacf8b2fee2a",
+        "status": "ok",
+        "wall_seconds": 0.36822197999998707
+      }
+    }
+  },
+  "by_method_and_input_stratum": {},
+  "collected_pairs": 0,
+  "paired_tvd_improvement": {},
+  "planned_pairs": 40,
+  "primary_metric": "TVD to ideal; positive paired difference favors MLIRQ",
+  "states": {
+    "prepared": 40
+  },
+  "uncertainty_unit": "circuits within this window; analyze multiple windows separately",
+  "window_label": "w1"
+}
