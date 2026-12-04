@@ -1,0 +1,257 @@
+{
+  "checked_utc": "2026-12-04T07:58:53.385526+00:00",
+  "target_run_id": 47291595460,
+  "floor_seconds": 3000,
+  "poll_seconds": 30,
+  "remaining_seconds": 6198.0,
+  "pending_reserved_seconds": 0,
+  "stop_threshold_seconds": 3520,
+  "must_stop": false,
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "jobs": {
+    "dc974co6hquc73a5idk0": {
+      "status": "DONE"
+    },
+    "dc974bso36ts73d264i0": {
+      "status": "DONE"
+    },
+    "dc974b4aia7s73epde4g": {
+      "status": "DONE"
+    },
+    "dc974a4o36ts73d264f0": {
+      "status": "DONE"
+    },
+    "dc97494aia7s73epde10": {
+      "status": "DONE"
+    },
+    "dc974886hquc73a5idd0": {
+      "status": "DONE"
+    },
+    "dc9747caia7s73epddu0": {
+      "status": "DONE"
+    },
+    "dc973jcaia7s73epdcu0": {
+      "status": "DONE"
+    },
+    "dc973iko36ts73d263dg": {
+      "status": "DONE"
+    },
+    "dc973hi47qes73bj4ip0": {
+      "status": "DONE"
+    },
+    "dc973gso36ts73d263bg": {
+      "status": "DONE"
+    },
+    "dc973fq47qes73bj4im0": {
+      "status": "DONE"
+    },
+    "dc973f4o36ts73d2639g": {
+      "status": "DONE"
+    },
+    "dc973e4aia7s73epdcng": {
+      "status": "DONE"
+    },
+    "dc973d247qes73bj4iig": {
+      "status": "DONE"
+    },
+    "dc973ca47qes73bj4ih0": {
+      "status": "DONE"
+    },
+    "dc973b86hquc73a5ic2g": {
+      "status": "DONE"
+    },
+    "dc972ckaia7s73epdb90": {
+      "status": "DONE"
+    },
+    "dc972bi47qes73bj4h40": {
+      "status": "DONE"
+    },
+    "dc972asaia7s73epdb5g": {
+      "status": "DONE"
+    },
+    "dc9729o6hquc73a5iaqg": {
+      "status": "DONE"
+    },
+    "dc97294o36ts73d261r0": {
+      "status": "DONE"
+    },
+    "dc972806hquc73a5ian0": {
+      "status": "DONE"
+    },
+    "dc97274aia7s73epdb0g": {
+      "status": "DONE"
+    },
+    "dc97264o36ts73d261mg": {
+      "status": "DONE"
+    },
+    "dc97254aia7s73epdau0": {
+      "status": "DONE"
+    },
+    "dc972406hquc73a5iahg": {
+      "status": "DONE"
+    },
+    "dc971dkaia7s73epda10": {
+      "status": "DONE"
+    },
+    "dc971ci47qes73bj4g00": {
+      "status": "DONE"
+    },
+    "dc971bsaia7s73epd9vg": {
+      "status": "DONE"
+    },
+    "dc971aso36ts73d260ig": {
+      "status": "DONE"
+    },
+    "dc9719kaia7s73epd9sg": {
+      "status": "DONE"
+    },
+    "dc9718so36ts73d260g0": {
+      "status": "DONE"
+    },
+    "dc9717so36ts73d260eg": {
+      "status": "DONE"
+    },
+    "dc9716so36ts73d260dg": {
+      "status": "DONE"
+    },
+    "dc97164o36ts73d260bg": {
+      "status": "DONE"
+    },
+    "dc9715247qes73bj4fn0": {
+      "status": "DONE"
+    },
+    "dc970gi47qes73bj4eu0": {
+      "status": "DONE"
+    },
+    "dc970fkaia7s73epd8q0": {
+      "status": "DONE"
+    },
+    "dc970eso36ts73d25vdg": {
+      "status": "DONE"
+    },
+    "dc9745so36ts73d2649g": {
+      "status": "DONE"
+    },
+    "dc974506hquc73a5id7g": {
+      "status": "DONE"
+    },
+    "dc97444aia7s73epddpg": {
+      "status": "DONE"
+    },
+    "dc9743a47qes73bj4jgg": {
+      "status": "DONE"
+    },
+    "dc9742a47qes73bj4jfg": {
+      "status": "DONE"
+    },
+    "dc9741caia7s73epddkg": {
+      "status": "DONE"
+    },
+    "dc9740kaia7s73epddj0": {
+      "status": "DONE"
+    },
+    "dc9739i47qes73bj4icg": {
+      "status": "DONE"
+    },
+    "dc9738o6hquc73a5ibv0": {
+      "status": "DONE"
+    },
+    "dc9737o6hquc73a5ibt0": {
+      "status": "DONE"
+    },
+    "dc9736saia7s73epdce0": {
+      "status": "DONE"
+    },
+    "dc9735so36ts73d262t0": {
+      "status": "DONE"
+    },
+    "dc97354aia7s73epdcc0": {
+      "status": "DONE"
+    },
+    "dc97344o36ts73d262q0": {
+      "status": "DONE"
+    },
+    "dc9733247qes73bj4i30": {
+      "status": "DONE"
+    },
+    "dc973286hquc73a5iblg": {
+      "status": "DONE"
+    },
+    "dc9731a47qes73bj4hvg": {
+      "status": "DONE"
+    },
+    "dc972286hquc73a5iad0": {
+      "status": "DONE"
+    },
+    "dc9721i47qes73bj4gng": {
+      "status": "DONE"
+    },
+    "dc9720g6hquc73a5iaag": {
+      "status": "DONE"
+    },
+    "dc971vso36ts73d261d0": {
+      "status": "DONE"
+    },
+    "dc971uq47qes73bj4gj0": {
+      "status": "DONE"
+    },
+    "dc971to6hquc73a5ia80": {
+      "status": "DONE"
+    },
+    "dc971t06hquc73a5ia6g": {
+      "status": "DONE"
+    },
+    "dc971s06hquc73a5ia3g": {
+      "status": "DONE"
+    },
+    "dc971r4aia7s73epdah0": {
+      "status": "DONE"
+    },
+    "dc971qco36ts73d26150": {
+      "status": "DONE"
+    },
+    "dc971386hquc73a5i940": {
+      "status": "DONE"
+    },
+    "dc9712a47qes73bj4fj0": {
+      "status": "DONE"
+    },
+    "dc9711ko36ts73d2606g": {
+      "status": "DONE"
+    },
+    "dc9710ko36ts73d26040": {
+      "status": "DONE"
+    },
+    "dc970vkaia7s73epd9fg": {
+      "status": "DONE"
+    },
+    "dc970ucaia7s73epd9e0": {
+      "status": "DONE"
+    },
+    "dc970tkaia7s73epd9d0": {
+      "status": "DONE"
+    },
+    "dc970sg6hquc73a5i8s0": {
+      "status": "DONE"
+    },
+    "dc970rkaia7s73epd9ag": {
+      "status": "DONE"
+    },
+    "dc970qkaia7s73epd99g": {
+      "status": "DONE"
+    },
+    "dc970dco36ts73d25vag": {
+      "status": "DONE"
+    },
+    "dc970c86hquc73a5i850": {
+      "status": "DONE"
+    },
+    "dc970b86hquc73a5i830": {
+      "status": "DONE"
+    }
+  },
+  "unresolved_reservations": [],
+  "stop_reason": null,
+  "settled": false
+}
