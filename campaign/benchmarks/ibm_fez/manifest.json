@@ -1,0 +1,26 @@
+{
+  "backend": "ibm_fez",
+  "catalog_sha256": "e2f28fe7900baf14dd5b3d890b106cde6ce855332ef49d01d71db97d8346bd1e",
+  "constructed_pairs": 15,
+  "generator_revision": "8e236ff30e08a5d2685b6e05e91bd10f748f4ba3",
+  "generator_sha256": "365916523b3048a63dc145dacedb4c3fc9a4fad0ad2ae230f04e6fe9ec493108",
+  "git_dirty": false,
+  "hardware_submitted": false,
+  "native_binary_sha256": null,
+  "native_checked": false,
+  "natural_available": {
+    "matching": 0,
+    "no_match": 0
+  },
+  "natural_selected": {
+    "matching": 0,
+    "no_match": 0
+  },
+  "offline": true,
+  "packages": {
+    "qiskit": "2.5.2",
+    "qiskit-ibm-runtime": "0.47.0"
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "search_seeds": 0
+}

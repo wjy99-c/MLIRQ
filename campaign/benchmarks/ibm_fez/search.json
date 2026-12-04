@@ -1,0 +1,13 @@
+{
+  "available_unique": {
+    "matching": 0,
+    "no_match": 0
+  },
+  "candidates": [],
+  "interpretation": "Catalog-conditioned exploratory search, not a blind held-out or prevalence study",
+  "selected": {
+    "matching": 0,
+    "no_match": 0
+  },
+  "selection": "First unique inputs per stratum in fixed seed/family/level order"
+}

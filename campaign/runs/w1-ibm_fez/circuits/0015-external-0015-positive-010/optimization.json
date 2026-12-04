@@ -1,0 +1,91 @@
+{
+  "after": {
+    "qrisk-ibm_fez-6830ed7d9cfa6fc5": 0
+  },
+  "backend": "ibm_fez",
+  "before": {
+    "qrisk-ibm_fez-6830ed7d9cfa6fc5": 2
+  },
+  "catalog_sha256": "e2f28fe7900baf14dd5b3d890b106cde6ce855332ef49d01d71db97d8346bd1e",
+  "final_rescan_agrees": true,
+  "final_scoped_counts": {
+    "qrisk-ibm_fez-6830ed7d9cfa6fc5": 0
+  },
+  "interchange_schema_version": 2,
+  "native": {
+    "circuits": [
+      {
+        "after_total": 0,
+        "backend": "ibm_fez",
+        "before_total": 2,
+        "candidates": 8,
+        "legal_candidates": 2,
+        "options": {
+          "acceptance": "componentwise",
+          "matching": "scoped",
+          "max_candidates": 100000,
+          "max_rewrites": 0,
+          "rules": "all"
+        },
+        "pattern_counts": [
+          {
+            "after": 0,
+            "before": 2,
+            "id": "qrisk-ibm_fez-6830ed7d9cfa6fc5"
+          }
+        ],
+        "rewrites": 2,
+        "scan_seconds": 8.774e-06,
+        "scans": 3,
+        "search_seconds": 3.3118e-05,
+        "status": "eliminated",
+        "termination_reason": "no_matches"
+      }
+    ],
+    "mode": "mitigate",
+    "schema_version": 1,
+    "source_url": "https://github.com/qzydustin/qrisk"
+  },
+  "native_binary_sha256": "ba0b91c72146db971f98b5bb6bfbad16d879918ee4d068dfa237aa48ad2e0aa3",
+  "options": {
+    "acceptance": "componentwise",
+    "matching": "scoped",
+    "max_candidates": 100000,
+    "max_rewrites": 0,
+    "rules": "all"
+  },
+  "output_validation": {
+    "barrier_directives": 0,
+    "instructions_checked": 28,
+    "valid": true
+  },
+  "qiskit_version": "2.5.2",
+  "schema_version": 1,
+  "status": "eliminated",
+  "target_num_qubits": 156,
+  "target_operation_names": [
+    "cz",
+    "delay",
+    "id",
+    "if_else",
+    "measure",
+    "measure_2",
+    "measure_reset",
+    "measure_reset_2",
+    "reset",
+    "reset_2",
+    "rz",
+    "sx",
+    "x",
+    "xslow"
+  ],
+  "target_sha256": "febad951ee7ab806bd0c529a670af14b53e65ee52512ddc0859ac7f6b3746723",
+  "termination_reason": "no_matches",
+  "timings_seconds": {
+    "export": 0.053046405999992885,
+    "import": 0.03819262499999354,
+    "native": 0.0174619430000007,
+    "total": 0.14507199999999898,
+    "validation_and_rescan": 0.03637102600001185
+  }
+}

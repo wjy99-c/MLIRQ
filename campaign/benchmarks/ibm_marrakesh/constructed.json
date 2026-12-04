@@ -1,0 +1,426 @@
+{
+  "group": "constructed_fixture",
+  "interpretation": "Explicit pattern insertion; equivalent controls; not natural benchmark prevalence",
+  "pairs": [
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-000.qpy",
+        "sha256": "8eb4587ec0aaa8af01b400ffc9b70c573db08f91cd9d47cdf5dcf2a29d270440"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 3.3313780835463605e-16,
+        "ideal_tvd": 0.0,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 2.815293733502696e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "path": "constructed/positive/case-000.qpy",
+        "sha256": "280ca7f2c7dbff7789f0c04d4b1c2f8f769c39a3ecd036e9ec85b60de2d63fc2"
+      },
+      "repetitions": 1,
+      "seed": 1000
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-001.qpy",
+        "sha256": "3e460b28c699e21a230420865e7809700c12706aa6fbd47ca552bd2635f5c362"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 5.551321419230989e-16,
+        "ideal_tvd": 2.498001805406602e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 3.342213888644167e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "path": "constructed/positive/case-001.qpy",
+        "sha256": "6ea667590106d8f84366768300119f343e93e2fc2efaa9602c051854af12533d"
+      },
+      "repetitions": 2,
+      "seed": 1001
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-002.qpy",
+        "sha256": "56058b0f81ff40bcd997b29f6da2bbe41d35c27a9fe85dab74ede7c4935807ec"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 5.552020261441029e-16,
+        "ideal_tvd": 1.5612511283791264e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 4.47545209131181e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "path": "constructed/positive/case-002.qpy",
+        "sha256": "0b76bb19c65d9755e72b2c22ed277698638094bbbf8845c5855239a3ef5faea2"
+      },
+      "repetitions": 4,
+      "seed": 1002
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-003.qpy",
+        "sha256": "5454610c4d8de9b54557c06507ed2727d150a9d163af92e471d0e635565b46e2"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 3.3309002265721687e-16,
+        "ideal_tvd": 2.5673907444456745e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 3.5327080320384943e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "path": "constructed/positive/case-003.qpy",
+        "sha256": "21f23cdf4464b471d801efd4e85f86261f12623ea4d9333535aadc95e0392f7f"
+      },
+      "repetitions": 1,
+      "seed": 1003
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-004.qpy",
+        "sha256": "c9b9fcf724e167bc284e6484e55cd9e8844f1b0395de2072ee6ddc77560dd54c"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 6.661388136864395e-16,
+        "ideal_tvd": 1.8735013540549517e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 4.793364605007606e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "path": "constructed/positive/case-004.qpy",
+        "sha256": "f074f53ad8f4b661eb0a84ed4f6904cd6db30c2b18c43f110b186fed6d91b1fc"
+      },
+      "repetitions": 2,
+      "seed": 1004
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-005.qpy",
+        "sha256": "927dac229a02d61acff70324257355a6f9d197f52e18f61607ba15523ef67692"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 7.773591877910742e-16,
+        "ideal_tvd": 2.3332030751888055e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 4.577566798522237e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "path": "constructed/positive/case-005.qpy",
+        "sha256": "834904dc70728b8c8f6631fa34d5357458140b40c4546f7ac66edc9181adbf53"
+      },
+      "repetitions": 4,
+      "seed": 1005
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-006.qpy",
+        "sha256": "b606156afa3286fd620f6e4a8aa71c67798aa47995a22a3c47dbd84832f4f068"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 2.2205193808563522e-16,
+        "ideal_tvd": 4.510281037539698e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 2.0014830212433607e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "path": "constructed/positive/case-006.qpy",
+        "sha256": "93e4d161f91cf88a64414be3cd0a0def6b68396d7212cece26fa25870a2f5b02"
+      },
+      "repetitions": 1,
+      "seed": 1006
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-007.qpy",
+        "sha256": "5891f51b34ca12f40efcecac583c3bf1b14800af15d21699380dc1c3afa86442"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 3.3312367330555977e-16,
+        "ideal_tvd": 6.591949208711867e-17,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 2.482534153247273e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "path": "constructed/positive/case-007.qpy",
+        "sha256": "49ecd9a64378624e79047674c8e7a04b333ff26005eac8f86b8da56cfca6fba2"
+      },
+      "repetitions": 2,
+      "seed": 1007
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-008.qpy",
+        "sha256": "7df38aaf691b231ba65bbc06e095d8fdac864b10acef3a39128498c4a4687904"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 5.555632848812109e-16,
+        "ideal_tvd": 2.5326962749261384e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 3.7238012298709097e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "path": "constructed/positive/case-008.qpy",
+        "sha256": "c1f6cc7257bc739be1f1bd0a7a8eace29d7e8dc494807f0adc031fa9f446ec53"
+      },
+      "repetitions": 4,
+      "seed": 1008
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-009.qpy",
+        "sha256": "e77751268f9c198bf871a2e5a2b87a7bed6791fe4ee12066b285288fe4e90729"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 2.224365722659799e-16,
+        "ideal_tvd": 3.191891195797325e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 1.962615573354719e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "path": "constructed/positive/case-009.qpy",
+        "sha256": "b8ff83ded9e5a4d544049de81ecb55012b4e08e95e5dda1ba2347b302b5be36b"
+      },
+      "repetitions": 1,
+      "seed": 1009
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-010.qpy",
+        "sha256": "8081dba2662bb47bc96ed62ff25c8ffad4028c9a32eafe5497aad7e14a52c51e"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 3.3321130472768917e-16,
+        "ideal_tvd": 1.5265566588595902e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 3.2533350197333044e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "path": "constructed/positive/case-010.qpy",
+        "sha256": "b83da730a173a38dd0243532199cfa7e26f55a98e07a9e5d627b2ca7d925fe6c"
+      },
+      "repetitions": 2,
+      "seed": 1010
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-011.qpy",
+        "sha256": "b72a37d55d69d9e2fc3163cbf962633cdd58177b5036455fe13273c3ff024294"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 4.441197283822187e-16,
+        "ideal_tvd": 1.1102230246251565e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 4.0412728104402656e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "path": "constructed/positive/case-011.qpy",
+        "sha256": "29e36c7b1008adc49ff2a45c97ef6cf54b9c0a129e4d015fac1e50212606c7d0"
+      },
+      "repetitions": 4,
+      "seed": 1011
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-012.qpy",
+        "sha256": "a03224595c1fec5b344af5e912092c520249f320daca2eed3d26884c9ddc537b"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 1.5857308358106003e-16,
+        "ideal_tvd": 2.252972114424878e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 2.063081476116683e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 1
+        },
+        "path": "constructed/positive/case-012.qpy",
+        "sha256": "ac8d158e7193b0d1732c035bbb31c2aac72d607cc751e44d0ede3618f3545fd5"
+      },
+      "repetitions": 1,
+      "seed": 1012
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-013.qpy",
+        "sha256": "2924542e91568594784409a9891e6b73d4eab60b17f406c43f2797ad1665e66b"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 2.220521850292998e-16,
+        "ideal_tvd": 8.326672684688674e-17,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 2.482534153247273e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 2
+        },
+        "path": "constructed/positive/case-013.qpy",
+        "sha256": "f0c600f04da42d5f44187465dc2f0da8b358d85859df75c06ef35a20d2db0ab3"
+      },
+      "repetitions": 2,
+      "seed": 1013
+    },
+    {
+      "control": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+        },
+        "path": "constructed/control/case-014.qpy",
+        "sha256": "bc49b9c1109499850d25cc927cee48eff40ff29e0d38d5348980e686865828b0"
+      },
+      "equivalence": {
+        "active_qubits": 2,
+        "full_instrument_max_error": 7.772818876724351e-16,
+        "ideal_tvd": 2.5500435096859064e-16,
+        "instrument_qubit_limit": 4,
+        "metadata_preserved": true,
+        "oracle_scope": "phase-sensitive unitary, zero-input distribution; full quantum/classical instrument up to 4 active qubits",
+        "phase_sensitive_max_error": 6.473657049138937e-16,
+        "status": "passed"
+      },
+      "positive": {
+        "counts": {
+          "qrisk-ibm_marrakesh-7967a90279366ef6": 4
+        },
+        "path": "constructed/positive/case-014.qpy",
+        "sha256": "6aaee3b68ee3fe0c41f7370dacaa867c9722c0ed33d9ff5e467441c0cb7a27a0"
+      },
+      "repetitions": 4,
+      "seed": 1014
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "detail": {
+    "composition": "One catalog-order sweep of unchanged upstream reduce_occurrences",
+    "max_steps_per_pattern": 500,
+    "native_after": [
+      0
+    ],
+    "native_before": [
+      1
+    ],
+    "native_definition": "qubit timelines; symmetric CZ; rounded angles with upstream tolerance; with_params=True",
+    "seed": 2112681024,
+    "source_sha256": {
+      "__init__.py": "6bae063ce90adbfe5692848816ee2fc7ad345fdcbc164b64d3c48b55d4ab7af4",
+      "partition.py": "e063825cacfac0df25ebf3367a7b66b27c025d5cf6ce3ecb8e291aedd53e2da4",
+      "patterns.py": "2698c67c981ae4427f909d6acf4533bd385f9137762dcd470751fd33ae4adc99",
+      "tokens.py": "581f7d9ac9b76c5121e22b7d15d0eacd8016084fba8264b9642326728073452a"
+    },
+    "upstream_revision": "cdd348fd54be72c27fc5aaa28b76b638fff63839"
+  },
+  "memory": {
+    "native_child_peak_rss_bytes": 0,
+    "worker_peak_rss_bytes": 213925888
+  },
+  "output_sha256": "2b044f809acef2000c195ba7eddd4d06883cd6620a2cd3445e457e237161c021",
+  "wall_seconds": 0.003098292999993646
+}

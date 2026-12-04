@@ -1,0 +1,91 @@
+{
+  "after": {
+    "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+  },
+  "backend": "ibm_marrakesh",
+  "before": {
+    "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+  },
+  "catalog_sha256": "e2f28fe7900baf14dd5b3d890b106cde6ce855332ef49d01d71db97d8346bd1e",
+  "final_rescan_agrees": true,
+  "final_scoped_counts": {
+    "qrisk-ibm_marrakesh-7967a90279366ef6": 0
+  },
+  "interchange_schema_version": 2,
+  "native": {
+    "circuits": [
+      {
+        "after_total": 0,
+        "backend": "ibm_marrakesh",
+        "before_total": 0,
+        "candidates": 0,
+        "legal_candidates": 0,
+        "options": {
+          "acceptance": "componentwise",
+          "matching": "scoped",
+          "max_candidates": 100000,
+          "max_rewrites": 0,
+          "rules": "all"
+        },
+        "pattern_counts": [
+          {
+            "after": 0,
+            "before": 0,
+            "id": "qrisk-ibm_marrakesh-7967a90279366ef6"
+          }
+        ],
+        "rewrites": 0,
+        "scan_seconds": 3.605e-06,
+        "scans": 1,
+        "search_seconds": 4e-07,
+        "status": "no_matches",
+        "termination_reason": "no_matches"
+      }
+    ],
+    "mode": "mitigate",
+    "schema_version": 1,
+    "source_url": "https://github.com/qzydustin/qrisk"
+  },
+  "native_binary_sha256": "ba0b91c72146db971f98b5bb6bfbad16d879918ee4d068dfa237aa48ad2e0aa3",
+  "options": {
+    "acceptance": "componentwise",
+    "matching": "scoped",
+    "max_candidates": 100000,
+    "max_rewrites": 0,
+    "rules": "all"
+  },
+  "output_validation": {
+    "barrier_directives": 0,
+    "instructions_checked": 24,
+    "valid": true
+  },
+  "qiskit_version": "2.5.2",
+  "schema_version": 1,
+  "status": "no_matches",
+  "target_num_qubits": 156,
+  "target_operation_names": [
+    "cz",
+    "delay",
+    "id",
+    "if_else",
+    "measure",
+    "measure_2",
+    "measure_reset",
+    "measure_reset_2",
+    "reset",
+    "reset_2",
+    "rz",
+    "sx",
+    "x",
+    "xslow"
+  ],
+  "target_sha256": "8b550c1f8e25c99a54fe7ee36ba16b6ea2927ebf65ec64e37ef4e3d17513db14",
+  "termination_reason": "no_matches",
+  "timings_seconds": {
+    "export": 0.05381507300000976,
+    "import": 0.09222730199999774,
+    "native": 0.017689493000005996,
+    "total": 0.20061891299999957,
+    "validation_and_rescan": 0.036887044999986074
+  }
+}

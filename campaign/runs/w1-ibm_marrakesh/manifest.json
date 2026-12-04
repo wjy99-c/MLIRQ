@@ -1,0 +1,90 @@
+{
+  "backend_snapshot_sha256": "d31b787501c2eb28865e72765e1d998b2398505d7f049ef8a28e315f2dc82c77",
+  "catalog_sha256": "e2f28fe7900baf14dd5b3d890b106cde6ce855332ef49d01d71db97d8346bd1e",
+  "config": {
+    "backend_class": "FakeFez",
+    "backend_name": "ibm_marrakesh",
+    "catalog_scales": [
+      1
+    ],
+    "depths": [
+      1,
+      4,
+      12
+    ],
+    "families": [
+      "ghz",
+      "qft",
+      "qaoa",
+      "grover",
+      "random"
+    ],
+    "fixture_repetitions": [],
+    "hardware_methods": [
+      "qiskit",
+      "qrisk",
+      "random",
+      "mlirq"
+    ],
+    "hardware_require_budget": true,
+    "initial_layout": [
+      2,
+      3,
+      4,
+      16,
+      17,
+      18
+    ],
+    "max_candidates": 100000,
+    "max_oracle_qubits": 8,
+    "optimization_level": 3,
+    "random_attempts": 1000,
+    "repeats": 2,
+    "schema_version": 1,
+    "seeds": [
+      17,
+      29,
+      41,
+      53,
+      67
+    ],
+    "shots": 4096,
+    "timeout_seconds": 120,
+    "widths": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "cpu_count": 4,
+  "created_utc": "2026-12-04T07:46:55.034098+00:00",
+  "git_dirty": false,
+  "git_revision": "8e236ff30e08a5d2685b6e05e91bd10f748f4ba3",
+  "hardware_submitted": false,
+  "native_binary_sha256": "ba0b91c72146db971f98b5bb6bfbad16d879918ee4d068dfa237aa48ad2e0aa3",
+  "native_version": "Ubuntu LLVM version 18.1.3\n  Optimized build.",
+  "offline_prepare": false,
+  "packages": {
+    "mlirq-qiskit": "0.3.0",
+    "numpy": "2.5.5",
+    "qiskit": "2.5.2",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.47.0"
+  },
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "primary_metric": "paired TVD to exact ideal distribution; improvement = baseline - MLIRQ",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "rq": "rq4-hardware",
+  "run_id": "mlirq-e409857eaeb94f09",
+  "schema_version": 1,
+  "service_transforms": "Runtime dynamical decoupling and gate/measurement twirling disabled; server artifacts may be unavailable",
+  "simulator_interpretation": "Calibration-based local noise; not a model of QRisk contextual hardware faults.",
+  "thread_environment": {
+    "MKL_NUM_THREADS": null,
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "window_label": "w1"
+}
