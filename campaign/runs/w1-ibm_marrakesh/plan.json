@@ -587,7 +587,7 @@
       "budget_key": "mlirq-e409857eaeb94f09:1",
       "case": "external-0000-control-000",
       "estimated_qpu_seconds": 6.237164544000002,
-      "job_id": null,
+      "job_id": "dc973iko36ts73d263dg",
       "max_execution_time": 20,
       "order": [
         "qrisk",
@@ -598,7 +598,7 @@
       "order_seed": 2060091865,
       "repeat": 1,
       "started_utc": "2026-12-04T07:54:48.442255+00:00",
-      "state": "submission_started"
+      "state": "submitted"
     },
     {
       "batch": 7,
