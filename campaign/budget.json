@@ -191,7 +191,7 @@
       "run_id": "mlirq-e409857eaeb94f09"
     },
     "mlirq-e409857eaeb94f09:20": {
-      "actual_seconds": null,
+      "actual_seconds": 7.0,
       "backend": "ibm_marrakesh",
       "job_id": "dc972ckaia7s73epdb90",
       "reserved_seconds": 20,

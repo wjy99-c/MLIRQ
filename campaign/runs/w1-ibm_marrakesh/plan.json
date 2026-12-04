@@ -433,10 +433,10 @@
         "random"
       ],
       "order_seed": 149077505,
-      "remote_status": "RUNNING",
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-04T07:52:16.716149+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 10,
