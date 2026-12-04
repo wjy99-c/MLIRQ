@@ -358,9 +358,11 @@
     },
     {
       "batch": 4,
+      "budget_key": "mlirq-cfe1c2998f5144c7:4",
       "case": "external-0002-control-002",
       "estimated_qpu_seconds": 6.190961664,
       "job_id": null,
+      "max_execution_time": 20,
       "order": [
         "qiskit",
         "mlirq",
@@ -369,7 +371,8 @@
       ],
       "order_seed": 1429196899,
       "repeat": 0,
-      "state": "prepared"
+      "started_utc": "2026-12-04T07:51:25.220191+00:00",
+      "state": "submission_started"
     },
     {
       "batch": 29,
