@@ -340,9 +340,11 @@
     },
     {
       "batch": 39,
+      "budget_key": "mlirq-e409857eaeb94f09:39",
       "case": "external-0019-positive-014",
       "estimated_qpu_seconds": 6.242276352000003,
       "job_id": null,
+      "max_execution_time": 20,
       "order": [
         "random",
         "qiskit",
@@ -351,7 +353,8 @@
       ],
       "order_seed": 421468428,
       "repeat": 1,
-      "state": "prepared"
+      "started_utc": "2026-12-04T07:52:02.616787+00:00",
+      "state": "submission_started"
     },
     {
       "batch": 4,
