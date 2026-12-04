@@ -1,0 +1,33 @@
+{
+  "backends": [
+    {
+      "backend": "ibm_fez",
+      "catalog_patterns": 1,
+      "catalog_target_supported": true,
+      "operational": true,
+      "qubits": 156
+    },
+    {
+      "backend": "ibm_kingston",
+      "catalog_patterns": 1,
+      "catalog_target_supported": true,
+      "operational": true,
+      "qubits": 156
+    },
+    {
+      "backend": "ibm_marrakesh",
+      "catalog_patterns": 1,
+      "catalog_target_supported": true,
+      "operational": true,
+      "qubits": 156
+    }
+  ],
+  "connected": true,
+  "hardware_submitted": false,
+  "usage": {
+    "usage_allocation_seconds": 10800,
+    "usage_consumed_seconds": 4082,
+    "usage_limit_seconds": 10800,
+    "usage_remaining_seconds": 6718
+  }
+}
