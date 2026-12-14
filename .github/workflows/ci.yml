@@ -39,6 +39,7 @@ jobs:
           .venv/bin/python -m unittest discover -s test/python -v
           .venv/bin/python examples/import-qiskit.py
           .venv/bin/python examples/optimize-qiskit.py
+          .venv/bin/python examples/extend-compiler.py
       - name: Experiment smoke and hardware preparation without credentials
         env:
           OMP_NUM_THREADS: "1"

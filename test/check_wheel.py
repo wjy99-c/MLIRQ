@@ -13,6 +13,10 @@ def check_wheel(path):
         "mlirq_qiskit/importer.py",
         "mlirq_qiskit/exporter.py",
         "mlirq_qiskit/native.py",
+        "mlirq_qiskit/pipeline/__init__.py",
+        "mlirq_qiskit/pipeline/core.py",
+        "mlirq_qiskit/pipeline/qiskit.py",
+        "mlirq_qiskit/pipeline/qrisk.py",
         "mlirq_qiskit/py.typed",
     }
     assert required <= names, f"Missing adapter files: {sorted(required - names)}"

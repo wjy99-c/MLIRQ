@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "architecture": "lab.chain",
+  "input": "qiskit.logical",
+  "output": "qiskit.qpy",
+  "steps": [
+    {"pass": "qiskit.map", "options": {"optimization_level": 0, "initial_layout": [0, 2, 1]}},
+    {"pass": "physical.resources"},
+    {"pass": "lab.capacity", "options": {"limit": 3}},
+    {"pass": "target.bind"},
+    {"pass": "target.estimate"},
+    {"pass": "qiskit.package"}
+  ]
+}
