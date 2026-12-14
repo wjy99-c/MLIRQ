@@ -37,7 +37,7 @@
       "run_id": "mlirq-5fc0fa265d454aa9"
     },
     "mlirq-5fc0fa265d454aa9:21": {
-      "actual_seconds": null,
+      "actual_seconds": 6.0,
       "backend": "ibm_fez",
       "job_id": "dcfooanamn1s73at81jg",
       "reserved_seconds": 20,
@@ -79,7 +79,7 @@
       "run_id": "mlirq-5fc0fa265d454aa9"
     },
     "mlirq-5fc0fa265d454aa9:29": {
-      "actual_seconds": null,
+      "actual_seconds": 6.0,
       "backend": "ibm_fez",
       "job_id": "dcfoo9torb1c738vibkg",
       "reserved_seconds": 20,
