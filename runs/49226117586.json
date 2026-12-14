@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-14T06:38:32.842273+00:00",
+  "checked_utc": "2026-12-14T06:39:18.593436+00:00",
   "target_run_id": 49226117586,
   "floor_seconds": 3000,
   "poll_seconds": 30,
@@ -493,5 +493,5 @@
   },
   "unresolved_reservations": [],
   "stop_reason": null,
-  "settled": false
+  "settled": true
 }
