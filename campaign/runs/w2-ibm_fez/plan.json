@@ -243,10 +243,10 @@
         "mlirq"
       ],
       "order_seed": 1482791032,
-      "remote_status": "RUNNING",
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:24:10.850248+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 34,
