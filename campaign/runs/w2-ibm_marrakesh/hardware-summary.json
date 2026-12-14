@@ -1661,13 +1661,63 @@
       }
     }
   },
-  "by_method_and_input_stratum": {},
-  "collected_pairs": 0,
-  "paired_tvd_improvement": {},
+  "by_method_and_input_stratum": {
+    "constructed_fixture|matching|mlirq": {
+      "ci95": [
+        -0.010746759314442855,
+        0.0029296875
+      ],
+      "mean": -0.003908535907221428,
+      "n": 2
+    },
+    "constructed_fixture|matching|qrisk": {
+      "ci95": [
+        -0.010986328125,
+        0.006320106265120029
+      ],
+      "mean": -0.0023331109299399855,
+      "n": 2
+    },
+    "constructed_fixture|matching|random": {
+      "ci95": [
+        -0.005131524939442855,
+        0.002685546875
+      ],
+      "mean": -0.0012229890322214276,
+      "n": 2
+    },
+    "constructed_fixture|no_match|mlirq": {
+      "ci95": null,
+      "mean": 0.001220703125,
+      "n": 1
+    },
+    "constructed_fixture|no_match|qrisk": {
+      "ci95": null,
+      "mean": 0.006725261801002247,
+      "n": 1
+    },
+    "constructed_fixture|no_match|random": {
+      "ci95": null,
+      "mean": 0.0006217461760022469,
+      "n": 1
+    }
+  },
+  "collected_pairs": 3,
+  "paired_tvd_improvement": {
+    "constructed_fixture": {
+      "ci95": [
+        -0.010746759314442855,
+        0.0029296875
+      ],
+      "mean": -0.0021987895631476184,
+      "n": 3
+    }
+  },
   "planned_pairs": 40,
   "primary_metric": "TVD to ideal; positive paired difference favors MLIRQ",
   "states": {
-    "prepared": 40
+    "collected": 3,
+    "prepared": 37
   },
   "uncertainty_unit": "circuits within this window; analyze multiple windows separately",
   "window_label": "w2"

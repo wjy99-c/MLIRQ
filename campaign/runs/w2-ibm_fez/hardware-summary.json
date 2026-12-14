@@ -1667,7 +1667,8 @@
   "planned_pairs": 40,
   "primary_metric": "TVD to ideal; positive paired difference favors MLIRQ",
   "states": {
-    "prepared": 40
+    "prepared": 37,
+    "submitted": 3
   },
   "uncertainty_unit": "circuits within this window; analyze multiple windows separately",
   "window_label": "w2"
