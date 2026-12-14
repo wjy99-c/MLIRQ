@@ -1,0 +1,26 @@
+name: Launch authorized MLIRQ w2 once
+on:
+  push:
+    branches: ['codex/w2-20261213-6108e62']
+    paths: ['.github/workflows/launch-w2-once.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  launch:
+    if: github.run_attempt == 1 && github.event.before == '52f6bb3cabce11a4defc692f5359f3717a5b736f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch w2 only from the checked, unmodified campaign
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = wjy99-c/MLIRQ
+          test "$(gh api repos/{owner}/{repo}/git/ref/heads/main --jq .object.sha)" = 52f6bb3cabce11a4defc692f5359f3717a5b736f
+          test "$(gh api repos/{owner}/{repo}/git/ref/heads/mlirq-hardware-state --jq .object.sha)" = 6108e62b5c2ab94e7048ef8b86f705a2d6ae6e93
+          test "$(gh api repos/{owner}/{repo}/actions/workflows/ibm-usage-guard.yml --jq .state)" = active
+          test "$(gh api repos/{owner}/{repo}/actions/workflows/ibm-hardware.yml/runs --jq .total_count)" = 1
+          gh workflow run ibm-hardware.yml --ref main -f mode=run -f window=w2
