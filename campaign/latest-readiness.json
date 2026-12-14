@@ -26,8 +26,8 @@
   "hardware_submitted": false,
   "usage": {
     "usage_allocation_seconds": 10800,
-    "usage_consumed_seconds": 4082,
+    "usage_consumed_seconds": 4602,
     "usage_limit_seconds": 10800,
-    "usage_remaining_seconds": 6718
+    "usage_remaining_seconds": 6198
   }
 }
