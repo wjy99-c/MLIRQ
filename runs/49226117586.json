@@ -1,23 +1,23 @@
 {
-  "checked_utc": "2026-12-14T06:25:14.094920+00:00",
+  "checked_utc": "2026-12-14T06:25:55.941905+00:00",
   "target_run_id": 49226117586,
   "floor_seconds": 3000,
   "poll_seconds": 30,
-  "remaining_seconds": 6047.0,
-  "pending_reserved_seconds": 400.0,
-  "stop_threshold_seconds": 3920.0,
+  "remaining_seconds": 6029.0,
+  "pending_reserved_seconds": 20.0,
+  "stop_threshold_seconds": 3540.0,
   "must_stop": false,
   "workflow_status": "in_progress",
   "workflow_conclusion": null,
   "jobs": {
     "dcfon30m0k8s738o4m7g": {
-      "status": "QUEUED"
+      "status": "DONE"
     },
     "dcfon2d97ukc738u6ta0": {
-      "status": "QUEUED"
+      "status": "DONE"
     },
     "dcfon1dorb1c738via40": {
-      "status": "RUNNING"
+      "status": "DONE"
     },
     "dcfon0torb1c738via30": {
       "status": "DONE"
