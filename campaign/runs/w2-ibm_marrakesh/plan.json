@@ -642,6 +642,7 @@
         "qrisk"
       ],
       "order_seed": 1264384232,
+      "remote_status": "RUNNING",
       "repeat": 1,
       "started_utc": "2026-12-14T06:32:11.781861+00:00",
       "state": "submitted"
@@ -660,6 +661,7 @@
         "qrisk"
       ],
       "order_seed": 943530183,
+      "remote_status": "RUNNING",
       "repeat": 1,
       "started_utc": "2026-12-14T06:32:14.547864+00:00",
       "state": "submitted"
@@ -678,6 +680,7 @@
         "mlirq"
       ],
       "order_seed": 1795716869,
+      "remote_status": "RUNNING",
       "repeat": 0,
       "started_utc": "2026-12-14T06:32:17.444232+00:00",
       "state": "submitted"
@@ -696,6 +699,7 @@
         "qiskit"
       ],
       "order_seed": 1017684743,
+      "remote_status": "QUEUED",
       "repeat": 1,
       "started_utc": "2026-12-14T06:32:20.209246+00:00",
       "state": "submitted"
@@ -714,6 +718,7 @@
         "qrisk"
       ],
       "order_seed": 1218821278,
+      "remote_status": "QUEUED",
       "repeat": 1,
       "started_utc": "2026-12-14T06:32:23.004379+00:00",
       "state": "submitted"
@@ -732,6 +737,7 @@
         "mlirq"
       ],
       "order_seed": 12485264,
+      "remote_status": "QUEUED",
       "repeat": 0,
       "started_utc": "2026-12-14T06:32:25.770165+00:00",
       "state": "submitted"
@@ -750,6 +756,7 @@
         "mlirq"
       ],
       "order_seed": 19156879,
+      "remote_status": "QUEUED",
       "repeat": 1,
       "started_utc": "2026-12-14T06:32:28.780903+00:00",
       "state": "submitted"

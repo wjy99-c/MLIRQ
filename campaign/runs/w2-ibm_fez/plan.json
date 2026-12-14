@@ -642,9 +642,10 @@
         "qrisk"
       ],
       "order_seed": 1264384232,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:31:51.053521+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 11,
@@ -660,9 +661,10 @@
         "qrisk"
       ],
       "order_seed": 943530183,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:31:53.663500+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 18,
@@ -678,9 +680,10 @@
         "mlirq"
       ],
       "order_seed": 1795716869,
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-14T06:31:56.257793+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 23,
@@ -696,9 +699,10 @@
         "qiskit"
       ],
       "order_seed": 1017684743,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:31:59.022934+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 19,
@@ -714,9 +718,10 @@
         "qrisk"
       ],
       "order_seed": 1218821278,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:32:01.727753+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 26,
@@ -732,6 +737,7 @@
         "mlirq"
       ],
       "order_seed": 12485264,
+      "remote_status": "RUNNING",
       "repeat": 0,
       "started_utc": "2026-12-14T06:32:04.652053+00:00",
       "state": "submitted"
@@ -750,6 +756,7 @@
         "mlirq"
       ],
       "order_seed": 19156879,
+      "remote_status": "RUNNING",
       "repeat": 1,
       "started_utc": "2026-12-14T06:32:07.452138+00:00",
       "state": "submitted"
