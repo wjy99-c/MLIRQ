@@ -1,8 +1,8 @@
 {
-  "actual_seconds": 967.0,
-  "available_seconds": 1873.0,
+  "actual_seconds": 973.0,
+  "available_seconds": 1887.0,
   "budget_id": "a522ca6e14eb44db901682e58f85960a",
   "limit_seconds": 3600,
-  "pending_reserved_seconds": 160.0,
+  "pending_reserved_seconds": 140.0,
   "reserve_seconds": 600
 }
