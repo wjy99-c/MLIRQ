@@ -452,9 +452,10 @@
         "qiskit"
       ],
       "order_seed": 206966256,
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-14T06:29:39.139635+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 16,
@@ -470,9 +471,10 @@
         "random"
       ],
       "order_seed": 452682055,
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-14T06:29:42.340380+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 8,
@@ -488,6 +490,7 @@
         "qiskit"
       ],
       "order_seed": 776549513,
+      "remote_status": "RUNNING",
       "repeat": 0,
       "started_utc": "2026-12-14T06:29:44.991069+00:00",
       "state": "submitted"
@@ -506,6 +509,7 @@
         "qrisk"
       ],
       "order_seed": 1516891373,
+      "remote_status": "RUNNING",
       "repeat": 1,
       "started_utc": "2026-12-14T06:29:47.751321+00:00",
       "state": "submitted"
@@ -524,6 +528,7 @@
         "random"
       ],
       "order_seed": 191092399,
+      "remote_status": "RUNNING",
       "repeat": 0,
       "started_utc": "2026-12-14T06:29:50.618651+00:00",
       "state": "submitted"
@@ -542,6 +547,7 @@
         "qrisk"
       ],
       "order_seed": 1707919564,
+      "remote_status": "RUNNING",
       "repeat": 0,
       "started_utc": "2026-12-14T06:29:53.298479+00:00",
       "state": "submitted"
@@ -560,6 +566,7 @@
         "qrisk"
       ],
       "order_seed": 494296625,
+      "remote_status": "QUEUED",
       "repeat": 0,
       "started_utc": "2026-12-14T06:29:56.069611+00:00",
       "state": "submitted"
@@ -578,6 +585,7 @@
         "random"
       ],
       "order_seed": 1294263307,
+      "remote_status": "QUEUED",
       "repeat": 0,
       "started_utc": "2026-12-14T06:29:59.085360+00:00",
       "state": "submitted"
@@ -596,6 +604,7 @@
         "random"
       ],
       "order_seed": 2060091865,
+      "remote_status": "QUEUED",
       "repeat": 1,
       "started_utc": "2026-12-14T06:30:01.825457+00:00",
       "state": "submitted"
@@ -614,6 +623,7 @@
         "qrisk"
       ],
       "order_seed": 292631276,
+      "remote_status": "QUEUED",
       "repeat": 1,
       "started_utc": "2026-12-14T06:30:04.648896+00:00",
       "state": "submitted"
