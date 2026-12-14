@@ -1,0 +1,14 @@
+{
+  "detail": {
+    "accepted_adjacent_swaps": 539,
+    "attempt_budget": 1000,
+    "seed": 2112681024,
+    "semantics_check": "phase-sensitive exact small matrices, tolerance 1e-12"
+  },
+  "memory": {
+    "native_child_peak_rss_bytes": 0,
+    "worker_peak_rss_bytes": 199294976
+  },
+  "output_sha256": "c9321d4abe97a06158b010e6bb23613f648ad50ba7d1866f3edd3dd12b1e98d5",
+  "wall_seconds": 0.18241760699993392
+}

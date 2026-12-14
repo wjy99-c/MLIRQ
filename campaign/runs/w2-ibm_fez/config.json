@@ -1,0 +1,57 @@
+{
+  "backend_class": "FakeFez",
+  "backend_name": "ibm_fez",
+  "catalog_scales": [
+    1
+  ],
+  "depths": [
+    1,
+    4,
+    12
+  ],
+  "families": [
+    "ghz",
+    "qft",
+    "qaoa",
+    "grover",
+    "random"
+  ],
+  "fixture_repetitions": [],
+  "hardware_methods": [
+    "qiskit",
+    "qrisk",
+    "random",
+    "mlirq"
+  ],
+  "hardware_require_budget": true,
+  "initial_layout": [
+    2,
+    3,
+    4,
+    16,
+    17,
+    18
+  ],
+  "max_candidates": 100000,
+  "max_oracle_qubits": 8,
+  "optimization_level": 3,
+  "random_attempts": 1000,
+  "repeats": 2,
+  "schema_version": 1,
+  "seeds": [
+    17,
+    29,
+    41,
+    53,
+    67
+  ],
+  "shots": 4096,
+  "timeout_seconds": 120,
+  "widths": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}
