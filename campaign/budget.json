@@ -30,7 +30,7 @@
       "run_id": "mlirq-5fc0fa265d454aa9"
     },
     "mlirq-5fc0fa265d454aa9:20": {
-      "actual_seconds": null,
+      "actual_seconds": 6.0,
       "backend": "ibm_fez",
       "job_id": "dcfoobd97ukc738u6uog",
       "reserved_seconds": 20,
