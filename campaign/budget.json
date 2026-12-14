@@ -2,14 +2,14 @@
   "budget_id": "a522ca6e14eb44db901682e58f85960a",
   "jobs": {
     "mlirq-5fc0fa265d454aa9:24": {
-      "actual_seconds": null,
+      "actual_seconds": 6.0,
       "backend": "ibm_fez",
       "job_id": "dcfom8597ukc738u6sbg",
       "reserved_seconds": 20,
       "run_id": "mlirq-5fc0fa265d454aa9"
     },
     "mlirq-5fc0fa265d454aa9:30": {
-      "actual_seconds": null,
+      "actual_seconds": 6.0,
       "backend": "ibm_fez",
       "job_id": "dcfom8vamn1s73at7v40",
       "reserved_seconds": 20,
