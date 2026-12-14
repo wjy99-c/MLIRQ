@@ -1,9 +1,9 @@
 {
-  "checked_utc": "2026-12-14T06:35:29.967768+00:00",
+  "checked_utc": "2026-12-14T06:36:15.680885+00:00",
   "target_run_id": 49226117586,
   "floor_seconds": 3000,
   "poll_seconds": 30,
-  "remaining_seconds": 5727.0,
+  "remaining_seconds": 5706.0,
   "pending_reserved_seconds": 140.0,
   "stop_threshold_seconds": 3660.0,
   "must_stop": false,
@@ -143,13 +143,13 @@
       "status": "QUEUED"
     },
     "dcfoqsgm0k8s738o4rrg": {
-      "status": "RUNNING"
+      "status": "DONE"
     },
     "dcfoqrom0k8s738o4rp0": {
-      "status": "RUNNING"
+      "status": "DONE"
     },
     "dcfoqrd97ukc738u73dg": {
-      "status": "RUNNING"
+      "status": "DONE"
     },
     "dcfoq2torb1c738viet0": {
       "status": "DONE"
