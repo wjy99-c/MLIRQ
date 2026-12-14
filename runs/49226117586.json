@@ -1,14 +1,14 @@
 {
-  "checked_utc": "2026-12-14T06:37:01.228484+00:00",
+  "checked_utc": "2026-12-14T06:37:47.058784+00:00",
   "target_run_id": 49226117586,
   "floor_seconds": 3000,
   "poll_seconds": 30,
-  "remaining_seconds": 5685.0,
-  "pending_reserved_seconds": 60.0,
-  "stop_threshold_seconds": 3580.0,
+  "remaining_seconds": 5678.0,
+  "pending_reserved_seconds": 0,
+  "stop_threshold_seconds": 3520,
   "must_stop": false,
-  "workflow_status": "in_progress",
-  "workflow_conclusion": null,
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
   "jobs": {
     "dcfoqq0m0k8s738o4rlg": {
       "status": "DONE"
