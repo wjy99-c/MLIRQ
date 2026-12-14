@@ -1,0 +1,259 @@
+# MLIRQ: an extensible compiler for heterogeneous quantum architectures
+
+**Design and implementation contract, v1.** MLIRQ separates program
+representations, hardware descriptions and passes. The research question is
+whether a compiler developer can add a representation, target or optimization
+without editing unrelated compiler components, and how much can be checked
+when those components are combined. QRisk is one optional client. Neither the
+IR nor the planner requires a pattern database.
+
+## 1. Which decisions belong where?
+
+The original proposal starts with a high-level quantum program and user
+constraints. A hardware provider supplies the facts about one device. A host
+chooses the ordered passes and the output boundary. Each pass has a declared
+domain, and the compiler checks each returned representation.
+
+```mermaid
+flowchart TD
+  L["L0 · Logical IR"] -->|"qiskit.map (delegated)"| A["L1 · Physical IR"]
+  Q["Previously compiled Qiskit circuit"] -->|"direct entry"| A
+  D["Device snapshot + resource policy"] --> A
+  A -->|"optional transformation"| P["QRisk or another registered pass"]
+  P -->|"verified same-layer rewrite"| A
+  A -->|"target.bind"| B["L2 · Bound instructions"]
+  B -->|"qiskit.package"| X["L3 · QPY package"]
+  B -->|"lab.index"| E["Alternative L2 · lab.links"]
+```
+
+The loop illustrates a pass returning the same IR type. Recipes are finite
+sequences, not implicit fixed-point searches. A host can stop at L1, return
+the circuit to Qiskit and leave serialization to the caller.
+
+There are two registration surfaces:
+
+* The native MLIR dialect and C++ passes own linear SSA, gate semantics,
+  topology, program rewrites, and the versioned export bridge. See
+  [native contracts](architecture.md) and [the adapter](qiskit-adapter.md).
+* The [pipeline registry](../python/mlirq_qiskit/pipeline/core.py) composes
+  representations and passes at the host boundary. The Qiskit adapter is
+  one family. This release does **not** define four new C++ dialects.
+  A native pass must still be compiled and registered in the native tool.
+  A host extension can use existing native passes without rebuilding it.
+
+## 2. IR extension contract
+
+Each IR is identified by a stable, qualified name and a layer number.
+`IRSpec(name, layer, verify, preserve=None, capabilities=())` supplies
+callbacks that raise on invalid data. Register the IR before its passes.
+A new representation can own a typed payload, additional fields and
+invariants. An incompatible payload should have a new name, e.g.
+`lab.links.v2`. Do not reinterpret an existing schema silently.
+
+| Proposal layer | Concrete representation | Required evidence at this boundary | Responsibilities outside this release |
+|---|---|---|---|
+| L0 / IR-L | `qiskit.logical`, unmapped QuantumCircuit | Bound, static gate circuit; no layout or reuse after measurement | High-level control flow, source languages beyond Qiskit |
+| L1 / IR-A | `qiskit.physical`, mapped QuantumCircuit | Physical indices, supported operations on ordered operands, terminal measurements, reserved-wire check | Joint job placement and reuse proofs |
+| L2 / IR-B | `qiskit.bound`, BoundCircuit | Exact device snapshot, circuit, ordered instruction table including binary64 parameter bytes, classical destinations, labels, duration in seconds and error when available | General native decomposition, accurate timed scheduling and pulse semantics |
+| L3 / IR-X | `qiskit.qpy`, QPYPackage | Device description, serialized bytes, SHA-256, round-trip instruction and target checks | Vendor job packaging, pulse alignment and hardware execution |
+
+The built-in L0 route delegates mapping, routing **and basis translation**
+to Qiskit. L1 therefore already contains target-supported operations.
+L2 binds those operations to a device snapshot; it does not lower them a
+second time. L3 is a reloadable circuit artifact, not a hardware binary.
+It does not submit jobs. Durations are modeled, not measured.
+The existing native L0 and L1 are separate from the host's L0 and L1 payload
+types: the QRisk adapter explicitly imports physical circuits into architecture
+MLIR, runs the native pass and reconstructs the source interface. A host
+analysis does not automatically invoke MLIR.
+
+**IR extension example.** In [extend-compiler.py](../examples/extend-compiler.py)
+a research group wants to study which physical links carry entangling gates.
+It adds `LinkIR(program, edges)`, registers it at L2, and defines
+`lab.index: qiskit.bound → lab.links`. The verifier rechecks the underlying
+binding and reconstructs the index. A downstream pass must explicitly accept
+that new type. A `lab.links` object cannot be packaged by simply relabeling it
+as `qiskit.bound`.
+
+### Invariants and composition
+
+Validation runs at entry and after every transform. A same-representation
+rewrite also runs its registered preservation callback, if any. For
+`qiskit.physical` this checks the circuit interface and replays the
+permutation as adjacent commuting exchanges, retaining parameters, physical
+operands, labels and measurement/barrier order. It uses the same conservative
+identity families as the native pass. An arbitrary permutation with identical
+gate counts is insufficient. The replay can take quadratic time; it is not
+included in timings of the original M1 optimizer.
+
+There is no automatic semantic proof for arbitrary plugins. A lowering
+author must establish the relation between input and output programs,
+including layouts, ancilla lifetimes and measurement decoding. The output
+verifier alone checks well-formedness. Use a dedicated representation for
+changes that exceed the L1 reordering contract, and supply oracle tests.
+Do not smuggle new gates through an existing gate name. A native operation
+extension must also update the dialect, verifier, semantics, import/export
+and crossing rules where relevant.
+
+## 3. Hardware architecture interface
+
+A provider implements the small `Architecture` protocol: exact `name`,
+nonempty `revision`, a frozen set of `capabilities` and a JSON
+`describe()` method. The registry snapshots it at registration. Implement a
+snapshot of hardware facts, not a live service handle. Each IR and pass
+declares the capabilities it consumes. Facts specific to an architecture
+belong in the relevant capability, not in the generic planner.
+
+| Information | Qiskit provider / policy |
+|---|---|
+| Identity and provenance | Name, supplied revision, hash of the Target instruction table, explicit reserved IDs. Never match by provider family alone. |
+| Gate set and topology | `target` supplies capacity and support per gate, ordered qubit tuple and numerical parameters. A CX edge is directional. |
+| Timing and errors | Gate properties are optional. A missing duration yields an unknown estimate, not zero. A real zero-duration operation stays zero. |
+| Resource ownership | `check_resources(circuit)` rejects use of reserved qubits; idle wires and barrier directives do not consume them. It does not re-route a rejected job. |
+| Optimization preferences | Separate data owned by an extension, e.g. the QRisk catalog. A preference cannot override device legality. |
+
+The `qiskit.target` capability means a provider exposes `target` and
+`check_resources` as above. A different provider can declare new capabilities
+and register IRs and passes that consume them. For instance, neutral-atom
+transport would need a geometry and move model, an IR that records changing
+positions, and collision checks. A static coupling graph alone cannot establish
+these properties. An MLIRQ architecture registration does not imply all
+Qiskit or native passes can consume it.
+
+**HALO integration boundary.** A frozen reservation set is a first resource
+policy, not a sharing algorithm. A future placement pass should consume a
+lease containing owner, helper set, interval, isolation and reset policy.
+Reassigning a helper needs an end-of-lifetime proof and a supported reset or
+equivalent preparation. Today's no-reuse rule stays in force.
+
+## 4. Pass registration and execution
+
+Registration is explicit per `Registry`; no global singleton or implicit
+plugin imports. Use an application module to install a group of IRs, device
+snapshots and passes, then load the user's recipe. Names are unique within
+each namespace. A pass declares:
+
+| Field | Contract |
+|---|---|
+| `name`, `source`, `output` | Exact registered names. `output=None` is a read-only analysis; otherwise a transform at the same or next layer. No backwards or skipped layers. |
+| `requires` | Names of analyses that must already exist on this revision of the IR. Only declared inputs are provided. |
+| `capabilities` | Additional device capabilities, checked together with both IR types. |
+| `check_options` | Raises on invalid parameters during planning. Default rejects all options. |
+| `run(value, ctx)` | Receives isolated copies of value, provider, analysis results and options. Returns a JSON object for analysis or `Change(new_value, metrics)` for transformation. |
+
+A transform invalidates **all** prior analysis results, even when it reports
+no change. Re-run an analysis to use it again. Earlier metrics remain in the
+trace for audit but are not live dependencies. This conservative policy avoids
+claiming preservation without a checker.
+
+For example, register a new analysis from outside the compiler:
+
+```python
+from mlirq_qiskit.pipeline import PHYSICAL, PassSpec
+
+def register_footprint(registry):
+    def report(circuit, ctx):
+        used = ctx.analyses["physical.resources"]["active"]
+        return {"active_wires": len(used), "revision": ctx.architecture.revision}
+
+    registry.register_pass(PassSpec(
+        "lab.footprint", PHYSICAL, None, report,
+        requires=("physical.resources",)))
+```
+
+The host can insert `{"pass":"lab.footprint"}` immediately after
+`physical.resources`. Inserting it after `qrisk.mitigate` without a new
+resource analysis is a configuration error. Python plugins are trusted code.
+Copying isolates compiler values, not external I/O or plugin globals. Do not
+perform hardware submission as an analysis or transform.
+
+## 5. Versioned recipes and results
+
+```json
+{
+  "version": 1,
+  "architecture": "ibm_fez",
+  "input": "qiskit.physical",
+  "output": "qiskit.physical",
+  "steps": [
+    {"pass": "physical.resources"},
+    {"pass": "qrisk.mitigate", "options": {"max_candidates": 10000}},
+    {"pass": "physical.resources"}
+  ]
+}
+```
+
+`registry.plan(json_text_or_dict)` validates exact top-level fields, version,
+nonempty step list, pass options, target capabilities, representation flow,
+analysis availability and final type **before** invoking the first pass. JSON
+text cannot contain duplicate fields. Names refer only to host registrations.
+Config does not evaluate code, import modules, or select an executable path.
+
+`plan.run(input_value)` snapshots the input and returns a `Result` with
+`ir`, `value`, live `analyses` and a JSON-serializable `report`. The report
+records the device description and ordered step names, indices, kinds,
+options, input/output types and metrics. Repeated pass names have distinct
+trace indices. On failure, `PipelineError.code` is `pipeline_config` or
+`pipeline_execution`. The message identifies the failing step or boundary;
+the original exception is chained. No partial output is returned. Input
+legality, detailed native catalog validation, compiler availability and
+checks that require a particular circuit occur at execution, not planning.
+
+### Running the two examples
+
+With the package installed from this checkout, run
+`python examples/extend-compiler.py`. It loads
+[portable.json](../examples/pipelines/portable.json) and selects each of
+two synthetic devices. A chain and a fully connected three-wire target
+implement the same logical example. Qiskit does routing; the host handles
+the target switch, footprint budget, gate-property binding and result type.
+The second output path uses the external `lab.links` extension.
+Neither case requires the native binary, a service account or a QRisk catalog.
+
+For the [physical QRisk recipe](../examples/pipelines/qrisk.json), build
+`mlirq-opt`, install the experiments dependencies and run from the repo root:
+
+```python
+from pathlib import Path
+from qiskit import QuantumCircuit
+from qiskit_ibm_runtime.fake_provider import FakeFez
+from mlirq_qiskit import NativeCompiler
+from mlirq_qiskit.pipeline import (
+    QiskitArchitecture, Registry, register_qiskit, register_qrisk,
+)
+
+registry = Registry()
+register_qiskit(registry)
+registry.register_architecture(QiskitArchitecture("ibm_fez", "offline-example", FakeFez().target))
+register_qrisk(registry, Path("patterns/qrisk-imported.json"),
+               compiler=NativeCompiler("build/bin/mlirq-opt"))
+physical = QuantumCircuit(5)
+physical.sx(3)
+physical.cz(3, 4)
+physical.rz(-3.141593, 3)
+physical.sx(4)
+plan = registry.plan(Path("examples/pipelines/qrisk.json").read_text())
+result = plan.run(physical)
+print(result.value, result.report["steps"][1]["metrics"]["after"])
+```
+
+This small fixture is already physical. The optional pass reuses
+`optimize_compiled_circuit` and the native catalog validator. It does
+not invoke the logical mapping step. Its counts are a compiler objective,
+not a prediction of hardware fidelity.
+
+## 6. Evidence required for extension claims
+
+| Question | Experiment and failure condition |
+|---|---|
+| Can others extend the IR? | Register an external L2 view; corrupt its index and expect a verifier error. Track changes to core files separately from new extension code. |
+| Can one pipeline target multiple machines? | Swap only the architecture registration/config, compare supported ordered operands, output layout and link use. Reject reversed directed links and reserved-qubit use. Chain and mesh are synthetic topology tests, not proof of portability across modalities. |
+| Can independent passes compose? | Plan with a missing analysis, plan again with one invalidated by a rewrite, then recompute it. Only the last pipeline should run. Check rejection before any plugin executes. |
+| Can a profile be device-specific? | Hold the physical input constant; change only the device. Measure active and inactive pattern counts, failed rewrites and equivalence. Measure hardware quality separately on matched circuits. |
+| What does extension cost? | Compare core files touched, adapter code, tests, new semantics and reuse across providers. For runtime compare direct M1 against the same pipeline on identical inputs, separating snapshot, verifier, pass and serialization costs. |
+
+See [pipeline tests](../test/python/test_pipeline.py). The extension example
+and native QRisk integration run in the standard CI matrix. The design makes
+future experiments reproducible; it does not claim a measured engineering
+speedup, support for all execution models, or automatic correctness of
+third-party passes.

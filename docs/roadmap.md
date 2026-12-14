@@ -1,5 +1,25 @@
 # Implementation roadmap
 
+## Extensible infrastructure
+
+See [compiler design](extensible-compiler.md) for the v1 contracts.
+The QRisk milestone below is the first extension use case.
+
+- [x] Register validated IR representations at L0–L3, including alternative
+  representations within one layer.
+- [x] Bind an explicit hardware snapshot with capabilities, instruction
+  properties, ordered operands and reserved physical qubits.
+- [x] Register analysis, rewrite and lowering passes in an isolated registry.
+- [x] Validate JSON recipes, invalidate analyses on change, check intermediate
+  representations and produce ordered reports.
+- [x] Exercise an external extension (link index and capacity check) and
+  optional native QRisk mitigation with the same planner.
+- [ ] Demonstrate an independently implemented non-Qiskit provider with a
+  distinct physical execution model and new IR semantics.
+- [ ] Add HALO leases, reset and isolation proofs before qubit reuse.
+- [ ] Evaluate extension engineering cost, pass interactions and the overhead
+  of per-stage verification separately from device-specific case studies.
+
 ## M1: post-Qiskit hardware-pattern mitigation
 
 **Goal:** accept a circuit already compiled by Qiskit, reduce occurrences of
@@ -9,8 +29,8 @@ the optimized circuit in Qiskit form with an auditable report.
 **Status: implemented for the supported M1 subset.** The complete Python
 optimizer, separate output Target validator, structured native report and
 independent final rescan are implemented. RQ runners and explicit hardware
-preparation/submission/collection are available; hardware efficacy remains
-unevaluated. Status updated on 2026-10-06.
+preparation/submission/collection are available. Hardware benefit is a
+separate empirical question for each optimization profile.
 Checked boxes below refer to code and tests already present. Unchecked boxes
 are implementation TODOs.
 This milestone supersedes the earlier routing/adapter roadmap.
@@ -29,10 +49,9 @@ The caller owns Qiskit compilation. MLIRQ imports the resulting physical
 circuit directly into the existing architecture-stage IR, runs QRisk scanning
 and mitigation, validates, and exports. The API must not invoke another
 transpilation, layout, routing, identity-mapping, or native-lowering stage.
-The proposed return contract is `optimized_circuit, report`; this is not an
-available Python API yet.
+The Python API returns `OptimizationResult` with `.circuit` and `.report`.
 
-The first adapter will support the current gate vocabulary (`h`, `x`, `z`,
+The first adapter supports the current gate vocabulary (`h`, `x`, `z`,
 `sx`, `rz`, `cx`, `cz`) only where each instruction is legal on the supplied
 target, plus terminal measurements and preserved barriers. Circuits may
 leave wires unmeasured. Idle and Qiskit-added auxiliary wires retain their

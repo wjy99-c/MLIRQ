@@ -1,4 +1,8 @@
-# Design contract
+# Native design contract
+
+See [extensible compiler design](extensible-compiler.md) for host IR
+registration, architecture providers, pass composition, recipes and examples.
+The table below distinguishes the native implementation from host adapters.
 
 ## Connection to the proposal
 
@@ -14,8 +18,8 @@ described below implements the initial pattern-guided compilation path.
 | --- | --- | --- |
 | L0 / IR-L | Logical semantics and architecture-independent optimization | Typed, closed, straight-line circuit; ownership verifier; adjacent inverse cancellation |
 | L1 / IR-A | Placement, routing, resource constraints, coarse scheduling | Identity placement, topology verification, backend-specific QRisk matching and commuting rewrites |
-| L2 / IR-B | Native-gate decomposition, direction correction, fine scheduling | Not implemented |
-| L3 / IR-X | Backend output, timing/pulse validation, submission artifacts | Not implemented |
+| L2 / IR-B | Native-gate decomposition, direction correction, fine scheduling | Host adapter binds native instructions to a target snapshot; Qiskit handles decomposition. No native L2 dialect. |
+| L3 / IR-X | Backend output, timing/pulse validation, submission artifacts | Host adapter verifies a portable QPY package. No native pulse dialect or submission pass. |
 
 The first two stages share a small dialect, with a checked `mlirq.stage`
 attribute distinguishing contracts. This is an incremental starting point;
@@ -52,7 +56,8 @@ Unsupported operations or timing semantics must be rejected explicitly.
 The native matcher, commuting rewrites, and Qiskit import/export bridge are
 implemented. The importer retains independent input/target snapshots, full
 circuit width, physical indices, phase records, and measurement destinations.
-Full output target validation and the optimization/report API remain TODO.
+The combined optimizer validates exported instructions against the Target,
+rescans exported pattern counts, and returns a structured report.
 Opaque IR annotations act as rewrite fences. Qiskit barriers are physical
 directives and conservatively block all gate motion across them.
 The bundle and structured export contracts are in
@@ -165,11 +170,11 @@ the transformed module before committing any changes. Its matcher is a
 scoped, ordered gate trace rather than a noise model or scheduler. See
 [qrisk.md](qrisk.md) for the schema, upstream differences, and exact identities.
 
-## Extensibility decisions still needed
+## Native extension boundaries
 
-- A generalized target interface needs explicit gate sets, duration units,
-  calibration snapshots, constraints, and resource ownership. The current
-  `TargetModel` is a topology contract, not that complete interface.
+- The host Qiskit provider handles instruction support, calibration properties
+  in seconds, snapshot identity and reservations. The current native
+  `TargetModel` remains a topology contract, not a full resource model.
 - HALO requires allocation/lifetime/reset and isolation contracts before
   physical reuse becomes legal.
 - QRisk now has a versioned import schema with backend, physical qubits,
