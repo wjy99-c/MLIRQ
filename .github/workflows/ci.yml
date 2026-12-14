@@ -32,6 +32,9 @@ jobs:
           .venv/bin/python test/check_wheel.py dist/mlirq_qiskit-*.whl
           .venv/bin/python -m pip install dist/mlirq_qiskit-*.whl "qiskit==${{ matrix.qiskit }}" "qiskit-aer==0.17.2" "qiskit-ibm-runtime==0.47.0"
           .venv/bin/python scripts/fetch-qrisk.py
+      - name: Compare target-specific compilation on shared physical inputs (offline)
+        if: matrix.qiskit == '2.5.2'
+        run: .venv/bin/python scripts/target_specialization.py
       - name: Qiskit import, export, and native bridge
         env:
           MLIRQ_OPT: ${{ github.workspace }}/build/bin/mlirq-opt
