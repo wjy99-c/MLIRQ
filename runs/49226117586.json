@@ -1,17 +1,17 @@
 {
-  "checked_utc": "2026-12-14T06:28:44.207369+00:00",
+  "checked_utc": "2026-12-14T06:29:27.380551+00:00",
   "target_run_id": 49226117586,
   "floor_seconds": 3000,
   "poll_seconds": 30,
   "remaining_seconds": 5905.0,
-  "pending_reserved_seconds": 60.0,
-  "stop_threshold_seconds": 3580.0,
+  "pending_reserved_seconds": 20.0,
+  "stop_threshold_seconds": 3540.0,
   "must_stop": false,
   "workflow_status": "in_progress",
   "workflow_conclusion": null,
   "jobs": {
     "dcfoobd97ukc738u6uog": {
-      "status": "QUEUED"
+      "status": "RUNNING"
     },
     "dcfooanamn1s73at81jg": {
       "status": "DONE"
