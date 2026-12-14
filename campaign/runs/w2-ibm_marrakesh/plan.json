@@ -414,10 +414,10 @@
         "mlirq"
       ],
       "order_seed": 1637426569,
-      "remote_status": "RUNNING",
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:27:17.502784+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 20,
@@ -433,10 +433,10 @@
         "random"
       ],
       "order_seed": 149077505,
-      "remote_status": "RUNNING",
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-14T06:27:20.062023+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 10,

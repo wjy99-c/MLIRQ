@@ -1664,70 +1664,70 @@
   "by_method_and_input_stratum": {
     "constructed_fixture|matching|mlirq": {
       "ci95": [
-        -0.0018177024761941265,
-        0.007905196361298219
+        -0.0018769947140734084,
+        0.007364996580518206
       ],
-      "mean": 0.0034276018771919794,
-      "n": 8
+      "mean": 0.0031192234745970743,
+      "n": 9
     },
     "constructed_fixture|matching|qrisk": {
       "ci95": [
-        0.0011921495613530164,
-        0.012186468610574831
+        0.0009819463460069347,
+        0.011208366477090202
       ],
-      "mean": 0.006953853688804029,
-      "n": 8
+      "mean": 0.006199416057141118,
+      "n": 9
     },
     "constructed_fixture|matching|random": {
       "ci95": [
-        -0.002701957075065529,
-        0.009720640805656391
+        -0.002070061377883902,
+        0.009091735138384469
       ],
-      "mean": 0.004327981467100487,
-      "n": 8
+      "mean": 0.004245081721182414,
+      "n": 9
     },
     "constructed_fixture|no_match|mlirq": {
       "ci95": [
-        -0.008826248291930062,
-        0.0026528278955760044
+        -0.00875300610443006,
+        0.0026546589502634945
       ],
-      "mean": -0.0035924188596363703,
+      "mean": -0.0035191766721363706,
       "n": 5
     },
     "constructed_fixture|no_match|qrisk": {
       "ci95": [
-        -0.011474609375,
-        -0.0015470713357317312
+        -0.0116455078125,
+        -0.0017179697732317312
       ],
-      "mean": -0.006510840355365866,
+      "mean": -0.006681738792865865,
       "n": 5
     },
     "constructed_fixture|no_match|random": {
       "ci95": [
-        -0.0027860257413611393,
-        0.003143440114587381
+        -0.006965632014722789,
+        0.002964917474864592
       ],
-      "mean": 0.00012366616757090166,
+      "mean": -0.0020003572699290985,
       "n": 5
     }
   },
-  "collected_pairs": 18,
+  "collected_pairs": 20,
   "paired_tvd_improvement": {
     "constructed_fixture": {
       "ci95": [
-        -0.0035676014709544535,
-        0.004603418767643807
+        -0.003097882108149401,
+        0.004698159987020937
       ],
-      "mean": 0.0007275939014887679,
-      "n": 13
+      "mean": 0.0007483662793351298,
+      "n": 14
     }
   },
   "planned_pairs": 40,
   "primary_metric": "TVD to ideal; positive paired difference favors MLIRQ",
   "states": {
-    "collected": 18,
+    "collected": 20,
     "prepared": 17,
-    "submitted": 5
+    "submitted": 3
   },
   "uncertainty_unit": "circuits within this window; analyze multiple windows separately",
   "window_label": "w2"
