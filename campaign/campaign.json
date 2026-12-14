@@ -14,8 +14,9 @@
       "status": "complete"
     },
     "w2": {
+      "completed_utc": "2026-12-14T06:37:26.838508+00:00",
       "prepared_utc": "2026-12-14T06:20:59.227346+00:00",
-      "status": "prepared"
+      "status": "complete"
     }
   }
 }
