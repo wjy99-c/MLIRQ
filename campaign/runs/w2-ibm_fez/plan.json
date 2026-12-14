@@ -651,7 +651,7 @@
       "budget_key": "mlirq-5fc0fa265d454aa9:11",
       "case": "external-0005-positive-000",
       "estimated_qpu_seconds": 6.185260031999999,
-      "job_id": null,
+      "job_id": "dcfoqmlorb1c738vig90",
       "max_execution_time": 20,
       "order": [
         "mlirq",
@@ -662,7 +662,7 @@
       "order_seed": 943530183,
       "repeat": 1,
       "started_utc": "2026-12-14T06:31:53.663500+00:00",
-      "state": "submission_started"
+      "state": "submitted"
     },
     {
       "batch": 18,
