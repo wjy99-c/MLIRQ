@@ -72,9 +72,10 @@
         "qrisk"
       ],
       "order_seed": 2025055853,
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-14T06:23:44.087164+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 0,
@@ -90,9 +91,10 @@
         "qrisk"
       ],
       "order_seed": 609055835,
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-14T06:23:47.226134+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 15,
@@ -108,9 +110,10 @@
         "qrisk"
       ],
       "order_seed": 1442246340,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:23:50.098685+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 28,
@@ -126,9 +129,10 @@
         "random"
       ],
       "order_seed": 549955920,
+      "remote_status": "DONE",
       "repeat": 0,
       "started_utc": "2026-12-14T06:23:52.757974+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 35,
@@ -144,9 +148,10 @@
         "qiskit"
       ],
       "order_seed": 992746575,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:23:55.545423+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 5,
@@ -162,9 +167,10 @@
         "qiskit"
       ],
       "order_seed": 2137334141,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:23:58.570230+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 3,
@@ -180,9 +186,10 @@
         "mlirq"
       ],
       "order_seed": 1429905903,
+      "remote_status": "DONE",
       "repeat": 1,
       "started_utc": "2026-12-14T06:24:01.560225+00:00",
-      "state": "submitted"
+      "state": "collected"
     },
     {
       "batch": 27,
@@ -198,6 +205,7 @@
         "mlirq"
       ],
       "order_seed": 1609956322,
+      "remote_status": "RUNNING",
       "repeat": 1,
       "started_utc": "2026-12-14T06:24:04.543511+00:00",
       "state": "submitted"
@@ -216,6 +224,7 @@
         "random"
       ],
       "order_seed": 1147070183,
+      "remote_status": "QUEUED",
       "repeat": 0,
       "started_utc": "2026-12-14T06:24:07.718220+00:00",
       "state": "submitted"
@@ -234,6 +243,7 @@
         "mlirq"
       ],
       "order_seed": 1482791032,
+      "remote_status": "QUEUED",
       "repeat": 1,
       "started_utc": "2026-12-14T06:24:10.850248+00:00",
       "state": "submitted"
