@@ -361,7 +361,7 @@
       "budget_key": "mlirq-ff19d347709e4d64:4",
       "case": "external-0002-control-002",
       "estimated_qpu_seconds": 6.242276352000003,
-      "job_id": null,
+      "job_id": "dcfoogdorb1c738vibug",
       "max_execution_time": 20,
       "order": [
         "qiskit",
@@ -372,7 +372,7 @@
       "order_seed": 1429196899,
       "repeat": 0,
       "started_utc": "2026-12-14T06:27:12.336305+00:00",
-      "state": "submission_started"
+      "state": "submitted"
     },
     {
       "batch": 29,
