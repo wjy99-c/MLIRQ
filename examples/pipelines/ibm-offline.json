@@ -1,0 +1,14 @@
+{
+  "runtime": "0.47.0",
+  "qiskit": "2.5.2",
+  "devices": {
+    "ibm_fez": {
+      "provider": "FakeFez",
+      "target_sha256": "bb397369f892c7b74b570a3d39c9e423f8d613a9f8f098bdc809be0b723cd920"
+    },
+    "ibm_marrakesh": {
+      "provider": "FakeMarrakesh",
+      "target_sha256": "d36a2a5bde6a70e708ecf79ee3a759327046425ee7bec12e28803d16454d8743"
+    }
+  }
+}

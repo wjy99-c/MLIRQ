@@ -18,6 +18,14 @@ The example compiles one logical circuit for a chain and a mesh and returns
 either a reloadable QPY package or an external link-index IR. It runs offline
 without native tools. The optional QRisk pass below requires `mlirq-opt`.
 
+For the [portable input and superconducting experiment](docs/extensible-compiler.md#7-portable-input-and-offline-superconducting-evaluation),
+run 24 circuits on both pinned IBM fake targets. No account or QPU is used.
+
+```sh
+python -m pip install -e '.[experiments]' 'qiskit==2.5.2'
+python examples/evaluate-superconducting.py --output results/sc-m1
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit

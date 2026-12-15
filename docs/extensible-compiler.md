@@ -257,3 +257,52 @@ and native QRisk integration run in the standard CI matrix. The design makes
 future experiments reproducible; it does not claim a measured engineering
 speedup, support for all execution models, or automatic correctness of
 third-party passes.
+
+## 7. Portable input and offline superconducting evaluation
+
+Register `register_portable(registry)` for **portable.logical**, an L0
+QuantumCircuit independent of the device capability set. The verifier
+requires an unmapped, unscheduled, bound circuit with finite angles, H,
+X, RZ, CX, CZ and optional terminal measurements (one write per measured
+wire and classical bit). Unsupported gates, delays, barriers, reset, reuse
+and control flow fail at entry. The manifest uses zero-based instruction
+positions as **input** IDs, preserving operand order, labels, parameters,
+phase and readout indices. Its hash covers these logical fields, not arbitrary
+metadata or a claim of gate correspondence through Qiskit synthesis.
+
+For [the superconducting recipe](../examples/pipelines/superconducting.json),
+also register `register_qiskit` and `register_superconducting` and add a
+QiskitArchitecture. The same-layer sc.bridge requires portable.manifest,
+checks capacity and hands off to qiskit.logical. Only this route needs
+qiskit.target; another architecture can consume portable.logical directly.
+Reservations are checked on the mapped circuit, not solved by a new router.
+The existing qiskit.physical entry skips the first three steps and retains
+physical indices. QRisk remains optional, between mapping and binding, and
+is disabled in this experiment. sc.profile records ordered two-qubit pairs,
+missing durations and initial/final layouts on the bound IR. The driver
+reads metrics from the trace because transformations clear prior analyses.
+
+From the repository root in a fresh Python environment:
+
+```sh
+python -m pip install -e '.[experiments]' 'qiskit==2.5.2'
+python examples/evaluate-superconducting.py --output results/sc-m1
+```
+
+Use a new directory per run. The [driver](../examples/evaluate-superconducting.py)
+checks both SDK versions and [target hashes](../examples/pipelines/ibm-offline.json)
+before running. It uses bundled fake providers only. The two devices use
+the same recipe except for architecture. Root-level QPYs are the 24 inputs;
+each device directory contains its recipe, trace JSON and QPY for each
+passing case. Load a QPY with `circuit, = qiskit.qpy.load(stream)` on a
+binary stream. See summary.json for all cases, including errors; failures
+return a nonzero exit code. Seconds cover plan execution, excluding the
+independent oracle and file writes. ASAP seconds are estimates, not QPU use.
+
+The [oracle](../python/mlirq_qiskit/experiments/portable.py) checks the
+decoded QPY, including its readout permutation. On at most ten active wires
+it compares the entire logical input subspace (ancillas start in zero) up to
+one global phase, including zero-amplitude expectations on ancillary output
+rows. Maximum allowed absolute amplitude error is 1e-8. Wider cases fail
+explicitly. Success demonstrates a device switch **within** superconducting
+hardware, not fidelity gains or support for other modalities.

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "architecture": "ibm_fez",
+  "input": "portable.logical",
+  "output": "qiskit.qpy",
+  "steps": [
+    {"pass": "portable.manifest"},
+    {"pass": "sc.bridge"},
+    {"pass": "qiskit.map", "options": {"optimization_level": 1, "seed_transpiler": 17}},
+    {"pass": "physical.resources"},
+    {"pass": "target.bind"},
+    {"pass": "target.estimate"},
+    {"pass": "sc.profile"},
+    {"pass": "qiskit.package"}
+  ]
+}
