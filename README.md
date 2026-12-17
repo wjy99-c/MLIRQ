@@ -26,6 +26,14 @@ python -m pip install -e '.[experiments]' 'qiskit==2.5.2'
 python examples/evaluate-superconducting.py --output results/sc-m1
 ```
 
+The [trapped-ion example](docs/extensible-compiler.md#8-offline-trapped-ion-model)
+uses the same inputs and oracle, with a different physical IR and native gates.
+It needs only the base adapter and runs without a vendor SDK:
+
+```sh
+python examples/evaluate-ion.py --output results/ion-m2
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit

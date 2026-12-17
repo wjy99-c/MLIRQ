@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "architecture": "forte_model",
+  "input": "portable.logical",
+  "output": "ion.json",
+  "steps": [
+    {"pass": "portable.manifest"},
+    {"pass": "ion.assign"},
+    {"pass": "ion.lower"},
+    {"pass": "ion.emit"}
+  ]
+}

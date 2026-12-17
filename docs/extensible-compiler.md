@@ -306,3 +306,39 @@ one global phase, including zero-amplitude expectations on ancillary output
 rows. Maximum allowed absolute amplitude error is 1e-8. Wider cases fail
 explicitly. Success demonstrates a device switch **within** superconducting
 hardware, not fidelity gains or support for other modalities.
+
+## 8. Offline trapped-ion model
+
+The architecture-plan M2 plugin is a serial, all-to-all reference model.
+It uses the [Forte gate conventions](https://docs.ionq.com/features/getting-started-with-native-gates)
+but is neither a calibration snapshot nor an IonQ submission format. Register
+`register_portable` and then `register_ion` from `mlirq_qiskit.pipeline.ion`.
+Load [the device](../examples/pipelines/ion-offline.json) with
+`IonArchitecture(**profile)`. Its ordered ion list excludes reservations.
+The [recipe](../examples/pipelines/ion.json) needs no Qiskit Target:
+
+1. `ion.assign` consumes the manifest and assigns each wire a distinct ion
+   in order (L1). Device and source hashes protect against stale assignments.
+2. `ion.lower` emits GPi, GPi2 and ZZ (L2). The first two take axis phases
+   in [0,1) turns, the last an interaction angle in [0,0.25] turns. These
+   are model constraints. X is GPi(0). For H, follow X by GPi2(0.75).
+   For RZ(a), follow X by GPi(a/(4 pi)) modulo one turn. For CZ, apply
+   ZZ(0.25), then RZ(-pi/2) on each wire and subtract pi/4 from the
+   circuit phase in radians. Surround CZ with H on the target for CX.
+   Serial depth counts pulses, excluding readout; it is not elapsed time.
+3. `ion.emit` produces UTF-8 JSON bytes (L3). `decode_ion(payload, device,
+   source)` validates the schema, device, source binding, ions, parameter
+   fields, source IDs and classical destinations and returns a physical
+   circuit and layout. Matrices are evaluated directly from native records.
+   This is a structural check; the separate operator oracle catches valid
+   parameter values that implement the wrong transformation.
+
+Run `python examples/evaluate-ion.py --output results/ion-m2` from the
+repository root after installing the adapter. Each run requires a new
+directory. The driver saves 24 QPY sources, native JSON, the model, recipe,
+traces and summary including failures. It reloads both files before comparing
+operators. For an independent replay use the saved source via `qpy.load`,
+the saved profile, and `check_equivalence(source, decoded, layout, layout)`.
+Compilation seconds exclude I/O and the numerical oracle. See
+[negative tests](../test/python/test_ion.py) for bad units, repeated ions,
+stale bindings, changed readout and incorrect but physically valid gates.
