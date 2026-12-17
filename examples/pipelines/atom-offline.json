@@ -1,0 +1,10 @@
+{
+  "name": "zoned_model",
+  "revision": "offline-1",
+  "storage": [[-10,0], [-6,0], [-2,0], [2,0], [6,0], [10,0]],
+  "interaction": [[-1,14], [1,14], [-1,20], [1,20]],
+  "min_spacing_um": 1.0,
+  "radius_um": 3.0,
+  "speed_um_us": 0.5,
+  "duration_us": {"h": 1.0, "x": 1.0, "rz": 0.5, "cz": 2.0, "measure": 5.0}
+}

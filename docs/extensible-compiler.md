@@ -342,3 +342,33 @@ the saved profile, and `check_equivalence(source, decoded, layout, layout)`.
 Compilation seconds exclude I/O and the numerical oracle. See
 [negative tests](../test/python/test_ion.py) for bad units, repeated ions,
 stale bindings, changed readout and incorrect but physically valid gates.
+
+## 9. Offline neutral-atom model
+
+Run `python examples/evaluate-atom.py --output results/atom-m3`. The
+[profile](../examples/pipelines/atom-offline.json) is synthetic: coordinates
+and distances are in micrometers, time in microseconds. Storage sites come
+first, followed by interaction sites. Atoms, identified by logical wire
+number, can move; site IDs do not change. There are no parallel moves,
+row/column coupling, pulse synthesis or claims about actual device timing.
+
+After `register_portable`, call `register_atom` from
+`mlirq_qiskit.pipeline.atom` and register `AtomArchitecture(**profile)`.
+The [recipe](../examples/pipelines/atom.json) places atoms on unique home
+sites, schedules serial events and exports versioned JSON. H, X and RZ
+are individually addressed; CX uses H on the target around a CZ.
+For each CZ the scheduler tries both move orders and ordered pairs of
+interaction sites. It reverses the moves after the gate. Failure means
+this strategy found no straight-line route, not that no physical solution
+exists.
+
+`replay(program, device)` starts from home occupancy, not scheduler state.
+It checks source order, atom/site correspondence, timing, occupancy,
+distance to the entire move segment, interaction radius, spectators, storage
+readout and final occupancy. Routing and replay share geometric predicates.
+`decode_atom(payload, device, source)` additionally checks source binding,
+gate provenance, readout and CX expansion. The returned circuit is indexed
+by atom identity; the oracle checks its full operator and classical map.
+The summary includes serial move counts, path lengths and modeled finish
+times, not measured latencies. See [tests](../test/python/test_atom.py)
+for blocked and alternate paths and malformed events.

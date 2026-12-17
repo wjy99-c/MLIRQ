@@ -19,6 +19,7 @@ def check_wheel(path):
         "mlirq_qiskit/pipeline/qrisk.py",
         "mlirq_qiskit/pipeline/portable.py",
         "mlirq_qiskit/pipeline/ion.py",
+        "mlirq_qiskit/pipeline/atom.py",
         "mlirq_qiskit/pipeline/superconducting.py",
         "mlirq_qiskit/experiments/portable.py",
         "mlirq_qiskit/py.typed",

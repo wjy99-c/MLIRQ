@@ -34,6 +34,13 @@ It needs only the base adapter and runs without a vendor SDK:
 python examples/evaluate-ion.py --output results/ion-m2
 ```
 
+The [neutral-atom example](docs/extensible-compiler.md#9-offline-neutral-atom-model)
+replays time-stamped moves and CZ events on a synthetic two-zone model:
+
+```sh
+python examples/evaluate-atom.py --output results/atom-m3
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit

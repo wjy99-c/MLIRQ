@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "architecture": "zoned_model",
+  "input": "portable.logical",
+  "output": "atom.json",
+  "steps": [
+    {"pass": "portable.manifest"},
+    {"pass": "atom.place"},
+    {"pass": "atom.schedule"},
+    {"pass": "atom.emit"}
+  ]
+}
