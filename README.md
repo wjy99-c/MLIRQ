@@ -1,7 +1,6 @@
 # MLIRQ
 
-Native MLIR foundations for **A Unified Compiler Infrastructure for
-Heterogeneous Quantum Architectures**.
+**MLIRQ: An Extensible Compiler Infrastructure for Quantum Computing**
 
 MLIRQ separates **IR definitions, hardware providers and compiler passes**.
 The host registers extensions and selects an ordered pipeline in JSON. Start
@@ -39,6 +38,13 @@ replays time-stamped moves and CZ events on a synthetic two-zone model:
 
 ```sh
 python examples/evaluate-atom.py --output results/atom-m3
+```
+
+Reproduce the [three-architecture evaluation](docs/extensible-compiler.md#10-three-architecture-reproduction)
+with Qiskit 2.5.2 and the experiments extra above:
+
+```sh
+python examples/evaluate-architectures.py --output results/architecture-study
 ```
 
 ## M1 case study: device-specific optimization

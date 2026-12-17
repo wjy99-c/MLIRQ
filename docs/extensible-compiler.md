@@ -372,3 +372,52 @@ by atom identity; the oracle checks its full operator and classical map.
 The summary includes serial move counts, path lengths and modeled finish
 times, not measured latencies. See [tests](../test/python/test_atom.py)
 for blocked and alternate paths and malformed events.
+
+## 10. Three-architecture reproduction
+
+Use a clean directory for each run. From a checkout, install the pinned
+packages as in section 7 and run:
+
+```sh
+python examples/evaluate-architectures.py --output results/architecture-study
+```
+
+The experiment uses Python 3.12, Qiskit 2.5.2, Runtime 0.47.0 and only
+offline models. No IBM credentials or native executable are required.
+The driver checks a frozen digest of the 24 logical input manifests, then
+compares each successful result's input hash against it. The primary set is
+24 inputs times **three** models: FakeFez, the serial ion model and the
+zoned atom model. FakeMarrakesh is a separate same-family replication, not
+a fourth architecture or a previously unseen test set. Missing rows count
+as failures. A failed driver or case causes a nonzero exit.
+
+- `summary.json` and `cases.csv`: aggregate and per-input checks. Seconds
+  cover plan execution (including validation and export), not plan setup,
+  disk I/O or the final oracle. Timings include copying, and are not a
+  ranking: fake devices and small reference models have different sizes.
+- `manifest.json` and `versions.json`: frozen inputs and actual environment.
+  Subdirectories include the source QPYs, serialized outputs, recipes,
+  individual reports and per-model resource counts.
+- `ledger.json`: implementation, driver, tests and configuration reported
+  separately. Count nonblank Python lines excluding comment-only lines and
+  standalone string statements; count nonblank JSON lines. Shared modules
+  appear once. The core file is compared by SHA-256 to the frozen planner
+  at cb7d64f39a03. The ledger is not a labor estimate.
+
+| Module | Implementation | Driver | Tests | Config | Added IRs / passes |
+|---|---:|---:|---:|---:|---:|
+| Superconducting | 41 | 83 | 67 | 30 | 0 / 2 |
+| Trapped ion | 198 | 13 | 94 | 18 | 3 / 3 |
+| Neutral atom | 272 | 13 | 87 | 22 | 3 / 3 |
+
+The SC count excludes the pre-existing Qiskit mapper/adapter. The common
+portable module (56), workloads/oracle (74), shared model driver (53)
+and joint evaluation script are separate. Package exports, wheel checks,
+docs and vendor SDK code are excluded. The new models reuse Qiskit and
+NumPy and require no extra vendor clients. The 191-line registry is
+unchanged. Developer time was not instrumented.
+
+In the initial offline run, 72/72 primary cases and 24/24 same-family
+cases passed. These results concern representability, physical constraints
+under the models, and decoded ideal semantics. They do not establish
+vendor executability, hardware quality, or general correctness.
