@@ -13,7 +13,7 @@ from mlirq_qiskit.models import atom, ion
 from mlirq_qiskit.models.portable import digest, source_record
 from rq2 import mlirq_host, motion, qiskit_recipe
 
-VERSION = 2
+VERSION = 3
 CONFIG = Path(__file__).resolve().parent / "pipelines"
 MANIFEST = "9502dcca03139a335fe23262ecd72721474fd38bb56a8987a40c69c692aa30b8"
 M4 = {"ion": "9866485ef70a5ea33b3135d6611ec979a7d82a647dd9194c93c3a66f5e5dff38",
@@ -66,6 +66,54 @@ def one(plan, host, source, device, path):
     return dict(check(payload, source, device), sha256=sha256(payload).hexdigest())
 
 
+def budget_checks(output, cases, inputs):
+    """Use serialized move counts, not the pass's analysis, as the policy oracle."""
+    device = atom.AtomArchitecture(**json.loads((CONFIG / "atom-offline.json").read_text()))
+    baseline = {(r["recipe"], r["circuit"]): r for r in cases if r["passed"]}
+    hosts = {"mlirq": mlirq_host, "qiskit": qiskit_recipe}
+    rows = []
+    configs = {}
+    for variant in ("restored", "reused"):
+        recipe = recipes()[variant]
+        for cap in range(0, 11, 2):
+            suffix = [{"pass": "atom.count"},
+                      {"pass": "atom.limit", "options": {"max_moves": cap}}]
+            steps = recipe["steps"]
+            cfg = dict(recipe, steps=steps[:-2] + suffix + steps[-2:])
+            configs[f"{variant}-{cap}"] = cfg
+            plans = {k: host.configured(device, cfg) for k, host in hosts.items()}
+            for source in inputs:
+                reference = baseline.get((variant, source.name))
+                row = dict(variant=variant, cap=cap, circuit=source.name)
+                row["expected"] = ("missing" if reference is None else
+                                   "accept" if reference["peak_moves"] <= cap else "reject")
+                for name, plan in plans.items():
+                    try:
+                        result = plan.run(source.copy())
+                        data = result.value if name == "mlirq" else result
+                        row[name] = ("accept" if reference and
+                                     sha256(data).hexdigest() == reference["sha256"]
+                                     else "changed")
+                    except Exception as exc:
+                        if isinstance(exc, motion.MovementLimit) or isinstance(
+                                exc.__cause__, motion.MovementLimit):
+                            row[name] = "reject"
+                        else:
+                            row[name] = f"{type(exc).__name__}: {exc}"
+                row["passed"] = row["expected"] == row["mlirq"] == row["qiskit"]
+                rows.append(row)
+    write(output / "policies.json", configs)
+    with (output / "budgets.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
+    return dict(total=len(rows), passed=sum(r["passed"] for r in rows),
+                accepted={variant: [sum(r["variant"] == variant and r["cap"] == cap
+                                        and r["passed"] and r["expected"] == "accept" for r in rows)
+                                    for cap in range(0, 11, 2)]
+                          for variant in ("restored", "reused")})
+
+
 def evaluate(output):
     if qiskit.__version__ != "2.5.2":
         raise ValueError("RQ2 requires Qiskit 2.5.2")
@@ -107,14 +155,16 @@ def evaluate(output):
             row.update(actual["mlirq"], passed=True)
             batch[source.name] = row["sha256"]
         key = digest(batch)
+        reference = "cfd5241ea9edbc24a2da1754965918f065fe2f03bff732522f42e7d68718117d" if name == "reused" else M4[model]
         results[name] = dict(total=len(inputs), passed=len(batch), digest=key,
-                             reference_match=key == M4[model])
+                             reference_version="V2" if name == "reused" else "M4",
+                             reference_match=key == reference)
     with (output / "cases.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(k for r in cases for k in r)))
         writer.writeheader()
         writer.writerows(cases)
     ok = all(r["passed"] for r in cases) and all(
-        results[k]["reference_match"] for k in ("ion", "atom", "indexed", "restored"))
+        r["reference_match"] for r in results.values())
     old = {r["circuit"]: r for r in cases if r["recipe"] == "atom" and r["passed"]}
     optimized = [r for r in cases if r["recipe"] == "reused" and r["passed"]]
     deltas = []
@@ -125,7 +175,10 @@ def evaluate(output):
     saved = {k: sum(d[k] for d in deltas) for k in ("moves", "distance_um", "finish_us")}
     saved["changed"] = sum(d["moves"] > 0 for d in deltas)
     ok = ok and saved["moves"] > 0 and all(min(d.values()) >= -1e-9 for d in deltas)
-    write(output / "summary.json", dict(version=VERSION, success=ok, recipes=results, saved=saved))
+    budgets = budget_checks(output, cases, inputs)
+    ok = ok and budgets["total"] == budgets["passed"]
+    write(output / "summary.json", dict(version=VERSION, success=ok, recipes=results,
+                                        saved=saved, budgets=budgets))
     print("V", VERSION, {k: v["passed"] for k, v in results.items()}, "success:", ok)
     return ok
 

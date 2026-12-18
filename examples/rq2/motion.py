@@ -61,3 +61,24 @@ def reuse(value, device):
             kept.append(dict(event, start_us=start, end_us=event["end_us"] - offset))
     program = dict(value.program, events=kept)
     return Motion(program, index(program)), {"moves_removed": len(drop)}
+
+
+class MovementLimit(ValueError):
+    """The trajectory is legal, but exceeds the requested resource policy."""
+
+
+def counts(value):
+    return {"per_atom": [len(path) for path in value.legs]}
+
+
+def validate_options(options):
+    if (set(options) != {"max_moves"} or type(options["max_moves"]) is not int
+            or options["max_moves"] < 0):
+        raise ValueError("Expected a nonnegative integer max_moves")
+
+
+def enforce(stats, options):
+    peak = max(stats["per_atom"], default=0)
+    if peak > options["max_moves"]:
+        raise MovementLimit(f"Peak moves {peak} exceeds limit {options['max_moves']}")
+    return {"peak_moves": peak}

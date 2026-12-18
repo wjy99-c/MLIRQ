@@ -20,5 +20,11 @@ def configured(device, recipe):
                                     lambda x, ctx: Change(*motion.restore(x, ctx.architecture))))
     registry.register_pass(PassSpec("atom.reuse", "atom.motion", "atom.motion",
                                     lambda x, ctx: Change(*motion.reuse(x, ctx.architecture))))
+    registry.register_pass(PassSpec("atom.count", "atom.motion", None,
+                                    lambda x, ctx: motion.counts(x)))
+    registry.register_pass(PassSpec(
+        "atom.limit", "atom.motion", None,
+        lambda x, ctx: motion.enforce(ctx.analyses["atom.count"], ctx.options),
+        requires=("atom.count",), check_options=motion.validate_options))
     registry.register_architecture(device)
     return registry.plan(recipe)

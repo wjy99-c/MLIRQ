@@ -1,10 +1,31 @@
 """Preflight and stage selection for the evolving set of workflows."""
-from qiskit.passmanager import MultiStagePassManager
+from qiskit.passmanager import GenericPass, MultiStagePassManager
 
 from mlirq_qiskit.models import atom
 from rq1.qiskit_host import Transform, stages
 
 from . import motion
+
+
+class Count(GenericPass):
+    key = "atom.count"
+
+    def run(self, value):
+        self.property_set[self.key] = motion.counts(value)
+        return value
+
+
+class Limit(GenericPass):
+    key = "atom.limit"
+
+    def __init__(self, options):
+        super().__init__()
+        motion.validate_options(options)
+        self.options = dict(options)
+
+    def run(self, value):
+        self.property_set[self.key] = motion.enforce(self.property_set["atom.count"], self.options)
+        return value
 
 
 def configured(device, recipe):
@@ -20,8 +41,19 @@ def configured(device, recipe):
             emit = available.pop("emit")
             available["track"] = Transform(device, "atom.track", motion.track, motion.verify)
             outputs = (*outputs[:2], "atom.motion")
-            if recipe["steps"][4:5] == [{"pass": "atom.reuse"}]:
-                available["reuse"] = Transform(device, "atom.reuse", motion.reuse, motion.verify)
+            fresh = False
+            for i, step in enumerate(recipe["steps"][4:]):
+                if step == {"pass": "atom.reuse"}:
+                    task = Transform(device, "atom.reuse", motion.reuse, motion.verify)
+                    fresh = False
+                elif step == {"pass": "atom.count"}:
+                    task = Count()
+                    fresh = True
+                elif step.get("pass") == "atom.limit" and fresh:
+                    task = Limit(step.get("options", {}))
+                else:
+                    break
+                available[f"motion_{i}"] = task
                 outputs += ("atom.motion",)
             available["restore"] = Transform(device, "atom.restore", motion.restore, atom.replay)
             available["emit"] = emit
@@ -30,8 +62,12 @@ def configured(device, recipe):
     if not 2 <= length <= len(available) or outputs[length - 2] != recipe["output"]:
         raise ValueError("Incompatible output")
     selected = dict(list(available.items())[:length])
-    expected = ["portable.manifest", *(task.key for name, task in selected.items()
-                                       if name != "manifest")]
-    if recipe["steps"] != [{"pass": name} for name in expected]:
+    expected = [{"pass": "portable.manifest"}]
+    for task in list(selected.values())[1:]:
+        step = {"pass": task.key}
+        if isinstance(task, Limit):
+            step["options"] = task.options
+        expected.append(step)
+    if recipe["steps"] != expected:
         raise ValueError("Missing or incompatible stage")
     return MultiStagePassManager(**selected)
