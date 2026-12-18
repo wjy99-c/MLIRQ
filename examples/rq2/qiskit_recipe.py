@@ -19,9 +19,13 @@ def configured(device, recipe):
         if recipe["steps"][3] == {"pass": "atom.track"}:
             emit = available.pop("emit")
             available["track"] = Transform(device, "atom.track", motion.track, motion.verify)
+            outputs = (*outputs[:2], "atom.motion")
+            if recipe["steps"][4:5] == [{"pass": "atom.reuse"}]:
+                available["reuse"] = Transform(device, "atom.reuse", motion.reuse, motion.verify)
+                outputs += ("atom.motion",)
             available["restore"] = Transform(device, "atom.restore", motion.restore, atom.replay)
             available["emit"] = emit
-            outputs = (*outputs[:2], "atom.motion", "atom.schedule", "atom.json")
+            outputs += ("atom.schedule", "atom.json")
     length = len(recipe["steps"])
     if not 2 <= length <= len(available) or outputs[length - 2] != recipe["output"]:
         raise ValueError("Incompatible output")

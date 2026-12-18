@@ -18,5 +18,7 @@ def configured(device, recipe):
                                     lambda x, ctx: Change(*motion.track(x, ctx.architecture))))
     registry.register_pass(PassSpec("atom.restore", "atom.motion", "atom.schedule",
                                     lambda x, ctx: Change(*motion.restore(x, ctx.architecture))))
+    registry.register_pass(PassSpec("atom.reuse", "atom.motion", "atom.motion",
+                                    lambda x, ctx: Change(*motion.reuse(x, ctx.architecture))))
     registry.register_architecture(device)
     return registry.plan(recipe)

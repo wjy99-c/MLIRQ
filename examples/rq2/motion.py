@@ -34,3 +34,30 @@ def track(program, device):
 
 def restore(value, device):
     return value.program, {}
+
+
+def reuse(value, device):
+    """Keep an atom on the same interaction site across consecutive gates."""
+    events = value.program["events"]
+    drop = set()
+    for q, path in enumerate(value.legs):
+        for i, j in zip(path, path[1:]):
+            if j != i + 1 or i in drop:
+                continue
+            back, out = events[i], events[j]
+            if (back["to"] == value.program["home"][q] == out["sites"][0]
+                    and back["sites"][0] == out["to"]
+                    and back["end_us"] == out["start_us"]):
+                drop.update((i, j))
+    kept, offset = [], 0.0
+    for i, event in enumerate(events):
+        if i in drop:
+            offset += event["end_us"] - event["start_us"]
+        else:
+            # Retain the original event duration and any preceding idle time.
+            start = event["start_us"] - offset
+            if kept:
+                start = max(start, kept[-1]["end_us"])
+            kept.append(dict(event, start_us=start, end_us=event["end_us"] - offset))
+    program = dict(value.program, events=kept)
+    return Motion(program, index(program)), {"moves_removed": len(drop)}

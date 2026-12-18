@@ -13,7 +13,7 @@ from mlirq_qiskit.models import atom, ion
 from mlirq_qiskit.models.portable import digest, source_record
 from rq2 import mlirq_host, motion, qiskit_recipe
 
-VERSION = 1
+VERSION = 2
 CONFIG = Path(__file__).resolve().parent / "pipelines"
 MANIFEST = "9502dcca03139a335fe23262ecd72721474fd38bb56a8987a40c69c692aa30b8"
 M4 = {"ion": "9866485ef70a5ea33b3135d6611ec979a7d82a647dd9194c93c3a66f5e5dff38",
@@ -35,7 +35,8 @@ def recipes():
             steps += [{"pass": "atom.restore"}, {"pass": "atom.emit"}]
         return dict(cfg, steps=steps, output="atom.motion" if stop else cfg["output"])
 
-    return dict(original, indexed=extended(stop=True), restored=extended())
+    return dict(original, indexed=extended(stop=True), restored=extended(),
+                reused=extended("reuse"))
 
 
 def check(payload, source, device):
@@ -114,7 +115,17 @@ def evaluate(output):
         writer.writerows(cases)
     ok = all(r["passed"] for r in cases) and all(
         results[k]["reference_match"] for k in ("ion", "atom", "indexed", "restored"))
-    write(output / "summary.json", dict(version=VERSION, success=ok, recipes=results))
+    old = {r["circuit"]: r for r in cases if r["recipe"] == "atom" and r["passed"]}
+    optimized = [r for r in cases if r["recipe"] == "reused" and r["passed"]]
+    deltas = []
+    for row in optimized:
+        if row["circuit"] in old:
+            before = old[row["circuit"]]
+            deltas.append({k: before[k] - row[k] for k in ("moves", "distance_um", "finish_us")})
+    saved = {k: sum(d[k] for d in deltas) for k in ("moves", "distance_um", "finish_us")}
+    saved["changed"] = sum(d["moves"] > 0 for d in deltas)
+    ok = ok and saved["moves"] > 0 and all(min(d.values()) >= -1e-9 for d in deltas)
+    write(output / "summary.json", dict(version=VERSION, success=ok, recipes=results, saved=saved))
     print("V", VERSION, {k: v["passed"] for k, v in results.items()}, "success:", ok)
     return ok
 
