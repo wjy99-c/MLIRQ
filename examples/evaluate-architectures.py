@@ -46,12 +46,16 @@ def ledger():
             "core_sloc": size(core),
             "shared": {p: size(p) for p in (
                 "python/mlirq_qiskit/pipeline/portable.py",
+                "python/mlirq_qiskit/models/portable.py",
+                "python/mlirq_qiskit/pipeline/serial.py",
                 "python/mlirq_qiskit/experiments/portable.py",
                 "examples/evaluate_model.py", "examples/evaluate-architectures.py")}}
     for model in SUITES:
         profile = "ibm" if model == "superconducting" else model
         rows[model] = {
             "implementation": size(f"python/mlirq_qiskit/pipeline/{model}.py"),
+            "shared_model": (0 if model == "superconducting" else
+                             size(f"python/mlirq_qiskit/models/{model}.py")),
             "driver": size(f"examples/evaluate-{model}.py"),
             "tests": size(f"test/python/test_{model}.py"),
             "config": size(f"examples/pipelines/{model}.json")

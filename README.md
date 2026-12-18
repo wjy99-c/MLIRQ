@@ -47,6 +47,14 @@ with Qiskit 2.5.2 and the experiments extra above:
 python examples/evaluate-architectures.py --output results/architecture-study
 ```
 
+For the [RQ1 Qiskit comparison](docs/rq1-qiskit.md), use Qiskit 2.5.2.
+Run the same ion and atom models through Qiskit's MultiStagePassManager
+and MLIRQ and check the serialized results against the M4 snapshot:
+
+```sh
+python examples/evaluate-extension-effort.py --output results/rq1-qiskit
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit
