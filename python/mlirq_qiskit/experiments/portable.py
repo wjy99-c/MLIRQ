@@ -6,7 +6,7 @@ import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Operator
 
-from ..pipeline.portable import source_record
+from ..models.portable import source_record
 
 
 def workloads():
