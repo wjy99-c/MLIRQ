@@ -64,6 +64,15 @@ checkout using the same Qiskit 2.5.2 environment:
 python examples/replay-evolution.py --output results/evolution
 ```
 
+The [RQ2 cross-architecture follow-up](docs/rq2-cross-architecture.md)
+compares the compact V3 hosts after extending them with ion placement
+and post-Qiskit CZ scheduling. Use the experiments extra, Qiskit 2.5.2,
+and a full checkout including the V4 commit:
+
+```sh
+python examples/evaluate-cross-architecture.py --output results/cross
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit
