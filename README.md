@@ -73,6 +73,15 @@ and a full checkout including the V4 commit:
 python examples/evaluate-cross-architecture.py --output results/cross
 ```
 
+[RQ3: extension faults and isolation](docs/rq3-extension-safety.md)
+runs the same invalid recipes and faulty callbacks on both V5 hosts.
+It saves accepted outputs and checks them outside both pass managers.
+Use the same offline environment as the cross-architecture study:
+
+```sh
+python examples/evaluate-extension-safety.py --output results/rq3-safety
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit
