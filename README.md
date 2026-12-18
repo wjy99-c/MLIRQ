@@ -55,6 +55,15 @@ and MLIRQ and check the serialized results against the M4 snapshot:
 python examples/evaluate-extension-effort.py --output results/rq1-qiskit
 ```
 
+The [RQ2 evolution study](docs/rq2-evolution.md) adds an indexed atom
+trajectory IR, a transport optimization and per-atom movement budgets to
+the two configurable hosts. Replay the four pinned revisions from a full
+checkout using the same Qiskit 2.5.2 environment:
+
+```sh
+python examples/replay-evolution.py --output results/evolution
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit
