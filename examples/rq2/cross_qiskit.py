@@ -3,7 +3,7 @@ from copy import copy
 from qiskit.passmanager import GenericPass, MultiStagePassManager
 from mlirq_qiskit.models import atom, ion
 from rq1.qiskit_host import Transform, stages
-from . import ion_load, motion
+from . import ion_load, motion, sc_timing as sc
 
 
 class Analysis(GenericPass):
@@ -23,11 +23,7 @@ def limit(key, module, options):
                     lambda _, props: module.enforce(props[key], snapshot))
 
 
-def configured(device, recipe):
-    if (set(recipe) != {"version", "architecture", "input", "steps", "output"}
-            or type(recipe["version"]) is not int or recipe["version"] != 1
-            or recipe["architecture"] != device.name or recipe["input"] != "portable.logical"):
-        raise ValueError("Invalid pipeline")
+def portable_edges(device, steps):
     base = stages(device)
     labels = (("atom.placed", "atom.schedule", "atom.json") if "place" in base
               else ("ion.mapped", "ion.native", "ion.json"))
@@ -43,12 +39,30 @@ def configured(device, recipe):
     if isinstance(device, ion_load.LoadProfile):
         task = Transform(device, "ion.balance", ion_load.balance, ion.verify_assignment)
         edges[task.key] = ("ion.mapped", "ion.mapped", task)
-    steps = recipe["steps"]
     if len(steps) < 2 or steps[0] != {"pass": "portable.manifest"}:
         raise ValueError("Missing manifest")
-    tasks = {"manifest": base["manifest"]}
-    current, fresh = recipe["input"], None
-    for i, step in enumerate(steps[1:]):
+    return edges, {"manifest": base["manifest"]}, steps[1:]
+
+
+def configured(device, recipe):
+    physical = isinstance(device, sc.Slice)
+    entry = "sc.native" if physical else "portable.logical"
+    if (set(recipe) != {"version", "architecture", "input", "steps", "output"}
+            or type(recipe["version"]) is not int or recipe["version"] != 1
+            or recipe["architecture"] != device.name or recipe["input"] != entry):
+        raise ValueError("Invalid pipeline")
+    steps = recipe["steps"]
+    if physical:
+        if not steps:
+            raise ValueError("Empty pipeline")
+        edges = {key: (src, "sc.timed", Transform(device, key, run, sc.verify))
+                 for key, src, run in (("sc.schedule", "sc.native", sc.schedule),
+                                       ("sc.separate", "sc.timed", sc.separate))}
+        tasks = {}
+    else:
+        edges, tasks, steps = portable_edges(device, steps)
+    current, fresh = entry, None
+    for i, step in enumerate(steps):
         name = step["pass"]
         if current == "atom.motion" and step == {"pass": "atom.count"}:
             fresh = name
@@ -57,8 +71,11 @@ def configured(device, recipe):
               and step == {"pass": "ion.load"}):
             fresh = name
             task = Analysis(name, lambda x, _: ion_load.counts(x, device))
+        elif current == "sc.timed" and step == {"pass": "sc.conflicts"}:
+            fresh = name
+            task = Analysis(name, lambda x, _: sc.counts(x, device))
         elif fresh and set(step) == {"pass", "options"} and name == fresh.split(".")[0] + ".limit":
-            module = {"atom.count": motion, "ion.load": ion_load}[fresh]
+            module = {"atom.count": motion, "ion.load": ion_load, "sc.conflicts": sc}[fresh]
             task = limit(fresh, module, step["options"])
         elif name in edges and set(step) == {"pass"} and edges[name][0] == current:
             _, current, task = edges[name]
