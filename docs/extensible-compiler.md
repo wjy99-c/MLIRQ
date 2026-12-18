@@ -404,6 +404,12 @@ as failures. A failed driver or case causes a nonzero exit.
   appear once. The core file is compared by SHA-256 to the frozen planner
   at cb7d64f39a03. The ledger is not a labor estimate.
 
+The table below describes **the original M4 snapshot** (`c475dcc`).
+For the subsequent [RQ1 comparison](rq1-qiskit.md), the same algorithms
+and validators moved to `models/`. On a newer checkout, `implementation`
+counts the adapter, `shared_model` counts the backend code, and `shared`
+includes the portable input and the serial registration helper.
+
 | Module | Implementation | Driver | Tests | Config | Added IRs / passes |
 |---|---:|---:|---:|---:|---:|
 | Superconducting | 41 | 83 | 67 | 30 | 0 / 2 |
