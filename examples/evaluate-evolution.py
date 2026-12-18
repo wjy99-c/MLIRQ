@@ -1,0 +1,125 @@
+"""RQ2. Compare evolving Qiskit and MLIRQ hosts with one frozen workload."""
+import argparse
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+
+import qiskit
+from qiskit import qpy
+
+from mlirq_qiskit.experiments.portable import check_equivalence, workloads
+from mlirq_qiskit.models import atom, ion
+from mlirq_qiskit.models.portable import digest, source_record
+from rq2 import mlirq_host, motion, qiskit_recipe
+
+VERSION = 1
+CONFIG = Path(__file__).resolve().parent / "pipelines"
+MANIFEST = "9502dcca03139a335fe23262ecd72721474fd38bb56a8987a40c69c692aa30b8"
+M4 = {"ion": "9866485ef70a5ea33b3135d6611ec979a7d82a647dd9194c93c3a66f5e5dff38",
+      "atom": "4ade7c5d2360b5ce95b5f5b275885070b2de61d1086cdf93cbe442880bfe6dad"}
+
+
+def write(path, data):
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+
+
+def recipes():
+    original = {m: json.loads((CONFIG / f"{m}.json").read_text()) for m in M4}
+
+    def extended(*passes, stop=False):
+        cfg = original["atom"]
+        steps = cfg["steps"][:-1] + [{"pass": "atom.track"}]
+        steps.extend({"pass": "atom." + p} if isinstance(p, str) else p for p in passes)
+        if not stop:
+            steps += [{"pass": "atom.restore"}, {"pass": "atom.emit"}]
+        return dict(cfg, steps=steps, output="atom.motion" if stop else cfg["output"])
+
+    return dict(original, indexed=extended(stop=True), restored=extended())
+
+
+def check(payload, source, device):
+    if isinstance(device, ion.IonArchitecture):
+        circuit, layout = ion.decode_ion(payload, device, source)
+        stats = {}
+    else:
+        circuit, stats = atom.decode_atom(payload, device, source)
+        layout = list(range(source.num_qubits))
+        moves = [0] * source.num_qubits
+        for event in json.loads(payload)["events"]:
+            if event["gate"] == "move":
+                moves[event["atoms"][0]] += 1
+        stats["peak_moves"] = max(moves, default=0)
+    return dict(check_equivalence(source, circuit, layout, layout), **stats)
+
+
+def one(plan, host, source, device, path):
+    result = plan.run(source.copy())
+    value = result.value if host == "mlirq" else result
+    if isinstance(value, motion.Motion):
+        motion.verify(value, device)
+        write(path.with_suffix(".index.json"), value.legs)
+        value, _ = atom.emit(value.program, device)
+    path.write_bytes(value)
+    payload = path.read_bytes()
+    return dict(check(payload, source, device), sha256=sha256(payload).hexdigest())
+
+
+def evaluate(output):
+    if qiskit.__version__ != "2.5.2":
+        raise ValueError("RQ2 requires Qiskit 2.5.2")
+    inputs = list(workloads())
+    manifest = {c.name: digest(source_record(c)) for c in inputs}
+    if len(manifest) != 24 or digest(manifest) != MANIFEST:
+        raise ValueError("Workload drift")
+    output.mkdir(parents=True, exist_ok=False)
+    write(output / "manifest.json", manifest)
+    for source in inputs:
+        with (output / f"{source.name}.qpy").open("wb") as f:
+            qpy.dump(source, f)
+
+    cases, results = [], {}
+    for name, cfg in recipes().items():
+        model = "ion" if name == "ion" else "atom"
+        cls = ion.IonArchitecture if model == "ion" else atom.AtomArchitecture
+        device = cls(**json.loads((CONFIG / f"{model}-offline.json").read_text()))
+        folder = output / name
+        folder.mkdir()
+        write(folder / "recipe.json", cfg)
+        plans = {"mlirq": mlirq_host.configured(device, cfg),
+                 "qiskit": qiskit_recipe.configured(device, cfg)}
+        for host in plans:
+            (folder / host).mkdir()
+        batch = {}
+        for source in inputs:
+            row = dict(recipe=name, circuit=source.name, passed=False)
+            cases.append(row)
+            actual = {}
+            for host, plan in plans.items():
+                try:
+                    path = folder / host / f"{source.name}.json"
+                    actual[host] = one(plan, host, source, device, path)
+                except Exception as exc:
+                    row[host + "_error"] = str(exc)
+            if len(actual) != 2 or actual["mlirq"] != actual["qiskit"]:
+                continue
+            row.update(actual["mlirq"], passed=True)
+            batch[source.name] = row["sha256"]
+        key = digest(batch)
+        results[name] = dict(total=len(inputs), passed=len(batch), digest=key,
+                             reference_match=key == M4[model])
+    with (output / "cases.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(k for r in cases for k in r)))
+        writer.writeheader()
+        writer.writerows(cases)
+    ok = all(r["passed"] for r in cases) and all(
+        results[k]["reference_match"] for k in ("ion", "atom", "indexed", "restored"))
+    write(output / "summary.json", dict(version=VERSION, success=ok, recipes=results))
+    print("V", VERSION, {k: v["passed"] for k, v in results.items()}, "success:", ok)
+    return ok
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    raise SystemExit(0 if evaluate(parser.parse_args().output) else 1)
