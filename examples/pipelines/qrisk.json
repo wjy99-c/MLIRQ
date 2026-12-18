@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "architecture": "ibm_fez",
+  "input": "qiskit.physical",
+  "output": "qiskit.physical",
+  "steps": [
+    {"pass": "physical.resources"},
+    {"pass": "qrisk.mitigate", "options": {"max_candidates": 10000}},
+    {"pass": "physical.resources"}
+  ]
+}

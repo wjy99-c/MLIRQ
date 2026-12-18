@@ -1,0 +1,6 @@
+{
+  "name": "forte_model",
+  "revision": "offline-1",
+  "capacity": 7,
+  "ions": [4, 0, 3, 2, 6, 5]
+}

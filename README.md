@@ -1,7 +1,53 @@
 # MLIRQ
 
-Native MLIR foundations for **A Unified Compiler Infrastructure for
-Heterogeneous Quantum Architectures**.
+**MLIRQ: An Extensible Compiler Infrastructure for Quantum Computing**
+
+MLIRQ separates **IR definitions, hardware providers and compiler passes**.
+The host registers extensions and selects an ordered pipeline in JSON. Start
+with the [compiler design and API](docs/extensible-compiler.md), the
+[extension example](examples/extend-compiler.py), or the
+[implementation roadmap](docs/roadmap.md).
+
+```sh
+python -m pip install -e .
+python examples/extend-compiler.py
+```
+
+The example compiles one logical circuit for a chain and a mesh and returns
+either a reloadable QPY package or an external link-index IR. It runs offline
+without native tools. The optional QRisk pass below requires `mlirq-opt`.
+
+For the [portable input and superconducting experiment](docs/extensible-compiler.md#7-portable-input-and-offline-superconducting-evaluation),
+run 24 circuits on both pinned IBM fake targets. No account or QPU is used.
+
+```sh
+python -m pip install -e '.[experiments]' 'qiskit==2.5.2'
+python examples/evaluate-superconducting.py --output results/sc-m1
+```
+
+The [trapped-ion example](docs/extensible-compiler.md#8-offline-trapped-ion-model)
+uses the same inputs and oracle, with a different physical IR and native gates.
+It needs only the base adapter and runs without a vendor SDK:
+
+```sh
+python examples/evaluate-ion.py --output results/ion-m2
+```
+
+The [neutral-atom example](docs/extensible-compiler.md#9-offline-neutral-atom-model)
+replays time-stamped moves and CZ events on a synthetic two-zone model:
+
+```sh
+python examples/evaluate-atom.py --output results/atom-m3
+```
+
+Reproduce the [three-architecture evaluation](docs/extensible-compiler.md#10-three-architecture-reproduction)
+with Qiskit 2.5.2 and the experiments extra above:
+
+```sh
+python examples/evaluate-architectures.py --output results/architecture-study
+```
+
+## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit
 that Qiskit has already compiled for a backend, apply equivalent transformations
@@ -24,7 +70,8 @@ MLIRQ does not rerun those stages in this workflow.
 output Target validation, and an independent final rescan. It returns a new
 Qiskit circuit and structured report. Experiment runners for RQ1–RQ4 and an
 explicit hardware prepare/submit/collect workflow are in
-[docs/experiments.md](docs/experiments.md). Hardware efficacy remains unevaluated.
+[docs/experiments.md](docs/experiments.md). A reduced count is not a
+guarantee of lower hardware error.
 
 ## Implemented
 
