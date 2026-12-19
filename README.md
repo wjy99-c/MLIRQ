@@ -82,6 +82,16 @@ Use the same offline environment as the cross-architecture study:
 python examples/evaluate-extension-safety.py --output results/rq3-safety
 ```
 
+[RQ4: host overhead and scaling](docs/rq4-overhead.md) measures the
+same three pipelines with paired analysis-copy controls. The paper
+combines this cost study with RQ3 under one safety-and-cost question.
+Use the RQ3 environment, on Linux, with the thread settings in the guide:
+
+```sh
+python examples/evaluate-compiler-overhead.py --pin --output results/rq4-overhead
+python examples/summarize-overhead.py results/rq4-overhead
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit
