@@ -92,6 +92,20 @@ python examples/evaluate-compiler-overhead.py --pin --output results/rq4-overhea
 python examples/summarize-overhead.py results/rq4-overhead
 ```
 
+## Paper RQ3: device specialization and timing
+
+[Compose QRisk with CZ scheduling](docs/rq3-specialization.md) using recorded
+IBM gate durations and synthetic, device-specific exclusion pairs. Export
+QPY with explicit delays and audit it with Qiskit. The study includes swapped
+profiles, serial CZ, MaxCut placement sweeps and unmodified workloads.
+This is an offline timing experiment, not a measurement of physical crosstalk.
+The paper groups the earlier fault/overhead studies under RQ2; their original
+script and dataset names are unchanged.
+
+```sh
+python examples/evaluate-specialization.py --replay --output results/schedule-replay
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit

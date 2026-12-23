@@ -72,3 +72,30 @@ def recipe(device, policy, mitigate=False):
                     {"pass": "target.bind"},
                     {"pass": "sc.schedule", "options": {"policy": policy}},
                     {"pass": "sc.exposure"}])
+
+
+def paths(device):
+    """Enumerate every undirected simple three-edge path on the snapshot slice."""
+    adjacent = {q: set() for q in range(device.target.num_qubits)}
+    for a, b in device.target["cz"]:
+        adjacent[a].add(b)
+        adjacent[b].add(a)
+    for a in adjacent:
+        for b in sorted(adjacent[a]):
+            for c in sorted(adjacent[b] - {a}):
+                for d in sorted(adjacent[c] - {a, b}):
+                    if a < d:  # quotient only the reversal of the same path
+                        yield a, b, c, d
+
+
+def maxcut(layout, depth):
+    """QAOA on the four-node path, with fixed non-optimized angles."""
+    name = "maxcut-" + "-".join(map(str, layout)) + f"-p{depth}"
+    q = QuantumCircuit(4, 4, name=name)
+    q.h(range(4))
+    for layer in range(depth):
+        for i, j in ((0, 1), (2, 3), (1, 2)):
+            q.rzz(-(0.42 + 0.09 * layer), i, j)
+        q.rx(0.74 - 0.08 * layer, range(4))
+    q.measure(range(4), range(4))
+    return q

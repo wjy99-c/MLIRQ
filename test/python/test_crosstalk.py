@@ -3,6 +3,7 @@ from dataclasses import replace
 import os
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from qiskit import QuantumCircuit
@@ -13,7 +14,8 @@ from mlirq_qiskit.pipeline import PipelineError
 from mlirq_qiskit.pipeline.crosstalk import export_schedule, verify_schedule
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "examples"))
-from specialization import SIZES, devices, mixed, recipe, registry  # noqa: E402
+from specialization import PAIRS, SIZES, devices, mixed, recipe, registry  # noqa: E402
+from specialization.audit import audit, ideal  # noqa: E402
 
 
 class TestCrosstalk(unittest.TestCase):
@@ -67,6 +69,20 @@ class TestCrosstalk(unittest.TestCase):
                       (((1, 2), (3, 6)),)]:
             with self.assertRaises(ValueError):
                 replace(self.dev, conflicts=pairs)
+
+    def test_swapped_constraint_does_not_change_the_evaluation_pair(self):
+        q = QuantumCircuit(17)
+        q.cz(1, 2)
+        q.cz(3, 4)
+        dev = replace(self.dev, profile="swapped", conflicts=(PAIRS["ibm_marrakesh"],))
+        result = registry(dev).plan(recipe(dev, "avoid")).run(q)
+        assigned = result.analyses["sc.exposure"]
+        self.assertEqual(assigned["overlaps"], 0)
+        with TemporaryDirectory() as tmp:
+            emitted = export_schedule(result.value, dev)
+            err, count, ticks = audit(Path(tmp) / "out.qpy", emitted, ideal(q),
+                                      result.value, dev, assigned, self.dev.conflicts)
+            self.assertEqual((err, count, ticks), (0, 1, 17))
 
     @unittest.skipUnless(os.environ.get("MLIRQ_OPT"), "Requires native MLIRQ")
     def test_archived_blocks_match_fresh_native_pass_with_concurrent_lanes(self):
