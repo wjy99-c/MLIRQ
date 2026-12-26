@@ -1,0 +1,30 @@
+{
+  "backend": "ibm_kingston",
+  "margin": 0.005,
+  "min_wins": 11,
+  "protocol": "cz-mirror-v1",
+  "source": "ibm-runtime",
+  "stages": {
+    "screen": {
+      "branch": {
+        "above_margin": 3,
+        "mean_gain": 0.001220703125,
+        "median_gain": 0.0009765625,
+        "passes": false
+      },
+      "distant": {
+        "above_margin": 12,
+        "mean_gain": 0.0556640625,
+        "median_gain": 0.056640625,
+        "passes": true
+      },
+      "path": {
+        "above_margin": 6,
+        "mean_gain": 0.0032552083333333335,
+        "median_gain": 0.005859375,
+        "passes": false
+      }
+    }
+  },
+  "status": "screen-only"
+}
