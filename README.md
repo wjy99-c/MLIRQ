@@ -106,6 +106,15 @@ script and dataset names are unchanged.
 python examples/evaluate-specialization.py --replay --output results/schedule-replay
 ```
 
+[Characterize CZ overlap](docs/rq3-cz-probes.md) on the same physical
+edges using equal-duration mirrors, a distant control and a separate
+confirmation stage. The offline Aer run checks the selection procedure;
+only replicated hardware evidence can populate the scheduling profile.
+
+```sh
+python -m mlirq_qiskit.experiments.cz_cloud simulate --output results/rq3-cz-probes
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit
