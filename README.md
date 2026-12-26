@@ -47,6 +47,75 @@ with Qiskit 2.5.2 and the experiments extra above:
 python examples/evaluate-architectures.py --output results/architecture-study
 ```
 
+For the [RQ1 Qiskit comparison](docs/rq1-qiskit.md), use Qiskit 2.5.2.
+Run the same ion and atom models through Qiskit's MultiStagePassManager
+and MLIRQ and check the serialized results against the M4 snapshot:
+
+```sh
+python examples/evaluate-extension-effort.py --output results/rq1-qiskit
+```
+
+The [RQ2 evolution study](docs/rq2-evolution.md) adds an indexed atom
+trajectory IR, a transport optimization and per-atom movement budgets to
+the two configurable hosts. Replay the four pinned revisions from a full
+checkout using the same Qiskit 2.5.2 environment:
+
+```sh
+python examples/replay-evolution.py --output results/evolution
+```
+
+The [RQ2 cross-architecture follow-up](docs/rq2-cross-architecture.md)
+compares the compact V3 hosts after extending them with ion placement
+and post-Qiskit CZ scheduling. Use the experiments extra, Qiskit 2.5.2,
+and a full checkout including the V4 commit:
+
+```sh
+python examples/evaluate-cross-architecture.py --output results/cross
+```
+
+[RQ3: extension faults and isolation](docs/rq3-extension-safety.md)
+runs the same invalid recipes and faulty callbacks on both V5 hosts.
+It saves accepted outputs and checks them outside both pass managers.
+Use the same offline environment as the cross-architecture study:
+
+```sh
+python examples/evaluate-extension-safety.py --output results/rq3-safety
+```
+
+[RQ4: host overhead and scaling](docs/rq4-overhead.md) measures the
+same three pipelines with paired analysis-copy controls. The paper
+combines this cost study with RQ3 under one safety-and-cost question.
+Use the RQ3 environment, on Linux, with the thread settings in the guide:
+
+```sh
+python examples/evaluate-compiler-overhead.py --pin --output results/rq4-overhead
+python examples/summarize-overhead.py results/rq4-overhead
+```
+
+## Paper RQ3: device specialization and timing
+
+[Compose QRisk with CZ scheduling](docs/rq3-specialization.md) using recorded
+IBM gate durations and synthetic, device-specific exclusion pairs. Export
+QPY with explicit delays and audit it with Qiskit. The study includes swapped
+profiles, serial CZ, MaxCut placement sweeps and unmodified workloads.
+This is an offline timing experiment, not a measurement of physical crosstalk.
+The paper groups the earlier fault/overhead studies under RQ2; their original
+script and dataset names are unchanged.
+
+```sh
+python examples/evaluate-specialization.py --replay --output results/schedule-replay
+```
+
+[Characterize CZ overlap](docs/rq3-cz-probes.md) on Fez and Kingston
+using equal-duration mirrors, a distant control and a separate confirmation
+stage. **IBM CZ overlap probes** defaults to a no-job preflight on both
+devices. The offline Aer run checks the selection procedure;
+only replicated hardware evidence can populate the scheduling profile.
+
+```sh
+python -m mlirq_qiskit.experiments.cz_cloud simulate --output results/rq3-cz-probes
+```
+
 ## M1 case study: device-specific optimization
 
 MLIRQ's first milestone is a **post-Qiskit compilation pass**: take a circuit

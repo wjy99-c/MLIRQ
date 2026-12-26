@@ -1,0 +1,74 @@
+name: IBM CZ overlap probes
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Only screen and confirm submit one paid job. Preflight is read-only.'
+        type: choice
+        options: [preflight, screen, confirm, collect-screen, collect-confirm]
+        default: preflight
+        required: true
+      backend:
+        description: 'Both devices for preflight; choose one device for a job or collection'
+        type: choice
+        options: [both, ibm_fez, ibm_kingston]
+        default: both
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: mlirq-ibm-hardware-campaign
+  cancel-in-progress: false
+jobs:
+  probes:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install probe environment
+        working-directory: source
+        run: python -m pip install -r experiments/requirements.txt numpy==2.5.5 -e .
+      - name: Restore shared project ledger
+        uses: actions/checkout@v4
+        with:
+          ref: mlirq-hardware-state
+          path: cloud-state
+      - name: Verify, submit or collect one device and stage
+        working-directory: source
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_CRN: ${{ secrets.IBM_QUANTUM_CRN }}
+          PROBE_ACTION: ${{ inputs.action }}
+          PROBE_BACKEND: ${{ inputs.backend }}
+          RAYON_NUM_THREADS: '1'
+          QISKIT_PARALLEL: 'FALSE'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          extra=()
+          if [[ "$PROBE_BACKEND" == both ]]; then
+            if [[ "$PROBE_ACTION" != preflight ]]; then
+              echo "::error::Only preflight may check both devices. Select one device."
+              exit 1
+            fi
+          else
+            extra+=(--backend "$PROBE_BACKEND")
+          fi
+          case "$PROBE_ACTION" in
+            screen|confirm) extra+=(--submit) ;;
+          esac
+          python -m mlirq_qiskit.experiments.cz_cloud "$PROBE_ACTION" \
+            --state ../cloud-state "${extra[@]}"
+      - name: Archive checked probe results
+        if: success() && inputs.action != 'preflight'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlirq-cz-${{ inputs.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cloud-state/campaign/cz-probes-v1/
+          if-no-files-found: error
