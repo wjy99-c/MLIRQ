@@ -569,7 +569,7 @@
       "run_id": "mlirq-cz-v1-ibm_fez-screen-868dddd4ced346249db25f88714b389f"
     },
     "mlirq-cz-v1-ibm_kingston-screen-636311110c9248b2b8be8c0fc5094afa:0": {
-      "actual_seconds": null,
+      "actual_seconds": 22.0,
       "backend": "ibm_kingston",
       "job_id": "dcnqjepkg2os73er5fig",
       "reserved_seconds": 60,
