@@ -106,9 +106,10 @@ script and dataset names are unchanged.
 python examples/evaluate-specialization.py --replay --output results/schedule-replay
 ```
 
-[Characterize CZ overlap](docs/rq3-cz-probes.md) on the same physical
-edges using equal-duration mirrors, a distant control and a separate
-confirmation stage. The offline Aer run checks the selection procedure;
+[Characterize CZ overlap](docs/rq3-cz-probes.md) on Fez and Kingston
+using equal-duration mirrors, a distant control and a separate confirmation
+stage. **IBM CZ overlap probes** defaults to a no-job preflight on both
+devices. The offline Aer run checks the selection procedure;
 only replicated hardware evidence can populate the scheduling profile.
 
 ```sh

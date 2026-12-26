@@ -1,5 +1,6 @@
 """No IBM connection. A mocked job goes through the real disk and scheduling path."""
 from datetime import timedelta
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,11 +8,11 @@ import unittest
 from unittest.mock import Mock, patch
 
 from qiskit import QuantumCircuit
-from qiskit_ibm_runtime.fake_provider import FakeMarrakesh
+from qiskit_ibm_runtime.fake_provider import FakeFez, FakeKingston, FakeMarrakesh
 
 from mlirq_qiskit.experiments import cz_cloud as cloud
 from mlirq_qiskit.experiments.budget import Ledger
-from mlirq_qiskit.experiments.common import read_json
+from mlirq_qiskit.experiments.common import ROOT, read_json, write_json
 from mlirq_qiskit.experiments.cz_probes import ARMS, SHOTS, mirror, verify
 from mlirq_qiskit.experiments.cz_profiles import choose, contrasts, measured_architecture
 from mlirq_qiskit.pipeline import PHYSICAL, Registry, register_qiskit
@@ -21,19 +22,74 @@ from mlirq_qiskit.pipeline.crosstalk import TIMED, register_crosstalk
 class TestProbes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.device = FakeMarrakesh()
-        cls.name = "ibm_marrakesh"
+        cls.device = FakeKingston()
+        cls.name = "ibm_kingston"
         cls.target = cls.device.target
 
     def test_unequal_durations_and_incorrect_arm(self):
+        target = FakeMarrakesh().target
         checks = []
         for arm in ARMS:
-            q, expected = mirror(self.target, "path", 2026, arm)
-            checks.append(verify(q, self.target, "path", arm, expected))
+            q, expected = mirror(target, "path", 2026, arm)
+            checks.append(verify(q, target, "path", arm, expected))
         self.assertEqual([r["overlap_dt"] for r in checks], [136, 136, 0, 0])
         self.assertEqual(len({(r["finish_dt"], r["trace"]) for r in checks}), 1)
         with self.assertRaisesRegex(ValueError, "exposure"):
-            verify(q, self.target, "path", "EE", expected)
+            verify(q, target, "path", "EE", expected)
+
+    @patch.dict(os.environ, IBM_QUANTUM_CRN="mock-instance")
+    @patch.object(cloud, "SamplerV2")
+    @patch.object(cloud, "connect")
+    @patch("mlirq_qiskit.experiments.cloud.GitState")
+    def test_preflight_both_devices_keeps_existing_ledger_read_only(self, state, connect, sampler):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = state.return_value.root = Path(tmp.name)
+        campaign = root / "campaign"
+        config = read_json(ROOT / "experiments/configs/cloud-campaign.json")
+        ledger = Ledger.create(campaign / "budget.json")
+        manifest = dict(budget_id=config["budget_id"], campaign_id=config["campaign_id"],
+                        backends=["ibm_fez", "ibm_marrakesh"])
+        ledger.data["budget_id"] = manifest["budget_id"]
+        ledger.save()
+        write_json(campaign / "campaign.json", manifest)
+        before = ledger.path.read_bytes()
+        service = connect.return_value
+        service.active_instance.return_value = "mock-instance"
+        service.usage.return_value = {"usage_remaining_seconds": 5000}
+        devices = {}
+        for name, fake in (("ibm_fez", FakeFez()), ("ibm_kingston", self.device)):
+            b = devices[name] = Mock()
+            b.name, b.target = name, fake.target
+            b.configuration.return_value = fake.configuration()
+        service.backend.side_effect = devices.__getitem__
+        cli = ["cz_cloud", "preflight", "--state", str(root)]
+        report = root / "summary"
+        with patch("sys.argv", cli), patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(report)), \
+                patch("builtins.print") as printer:
+            cloud.main()
+        reports = [json.loads(row.args[0]) for row in printer.call_args_list]
+        self.assertEqual([r["backend"] for r in reports], list(devices))
+        for r in reports:
+            self.assertFalse(r["hardware_submitted"])
+            self.assertEqual(r["circuits"], 144)
+            self.assertIn(r["backend"], report.read_text())
+            self.assertEqual(len(r["errors"]["cz"]), 4)
+        self.assertEqual(ledger.path.read_bytes(), before)
+        self.assertFalse((campaign / cloud.DIRECTORY).exists())
+        with self.assertRaises(cloud.Halt):
+            cloud.new_job(service, state.return_value, ledger, root,
+                          "ibm_marrakesh", "screen", submit=True)
+        # The four individual edges may all still exist even if the
+        # formerly distant control has become adjacent.
+        altered = Mock()
+        altered.build_coupling_map.return_value.distance.return_value = 1
+        devices["ibm_kingston"].target = altered
+        with self.assertRaisesRegex(cloud.Halt, "topology"):
+            cloud.new_job(service, state.return_value, ledger, root,
+                          "ibm_kingston", "screen", submit=True)
+        state.return_value.checkpoint.assert_not_called()
+        sampler.assert_not_called()
 
     def test_control_and_replication_veto(self):
         def stage(path, branch, far):

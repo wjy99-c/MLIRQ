@@ -14,7 +14,9 @@ from qiskit_ibm_runtime.utils.validations import validate_isa_circuits
 
 from .common import digest, load_circuit, read_json, save_circuit, write_json
 
-BACKENDS = ("ibm_fez", "ibm_marrakesh")
+# The prospective pair is independent of the original QRisk campaign.
+PROBE_BACKENDS = ("ibm_fez", "ibm_kingston")
+BACKENDS = (*PROBE_BACKENDS, "ibm_marrakesh")  # Also read/reproduce archived controls.
 PAIRS = {"path": ((1, 2), (3, 4)), "branch": ((1, 2), (3, 16)),
          "distant": ((1, 2), (8, 9))}
 STAGES = ("screen", "confirm")
@@ -121,7 +123,8 @@ def verify(qc, target, pair, arm, expected):
         op = item.operation
         qs = tuple(qc.find_bit(q).index for q in item.qubits)
         if op.name == "delay":
-            if op.unit != "dt" or op.duration <= 0:
+            if (op.unit != "dt" or op.duration < max(1, target.min_length)
+                    or op.duration % target.granularity):
                 raise ValueError("Invalid wait")
             continue
         trace.append((op.name, qs, list(op.params)))
@@ -207,20 +210,27 @@ def load_plan(folder):
     return plan
 
 
-def simulate(output):
+def simulate(output, names=PROBE_BACKENDS):
     """Negative control: gate and readout noise, no model of simultaneous gates."""
     from qiskit_aer import AerSimulator
     from qiskit_aer.noise import NoiseModel
-    from qiskit_ibm_runtime.fake_provider import FakeFez, FakeMarrakesh
+    from qiskit_ibm_runtime.fake_provider import FakeFez, FakeKingston, FakeMarrakesh
 
-    for i, provider in enumerate((FakeFez, FakeMarrakesh)):
+    # Explicit seeds keep old results reproducible regardless of selection/order.
+    models = {"ibm_fez": (FakeFez, 20261223),
+              "ibm_marrakesh": (FakeMarrakesh, 20261233),
+              "ibm_kingston": (FakeKingston, 20261243)}
+    for name in names:
+        provider, base_seed = models[name]
         backend = provider()
+        if backend.name.replace("fake_", "ibm_") != name:
+            raise ValueError("Wrong simulator snapshot")
         noise = NoiseModel.from_backend(backend, thermal_relaxation=False)
         sim = AerSimulator(noise_model=noise, method="stabilizer", max_parallel_threads=1)
         for j, stage in enumerate(STAGES):
-            folder = output / BACKENDS[i] / stage
+            folder = output / name / stage
             plan, circuits = prepare(folder, backend, stage)
-            seed = 20261223 + 10 * i + j
+            seed = base_seed + j
             result = sim.run(circuits, shots=SHOTS, seed_simulator=seed).result()
             if not result.success:
                 raise ValueError("Aer failed")

@@ -5,6 +5,21 @@ enforce a rule. This follow-up asks which **specific physical edge pairs**, if
 any, should supply that rule. A subsequent workload study must test whether
 using the rule helps a program. Screening mirrors are not test workloads.
 
+## Current hardware pair: Fez and Kingston
+
+The December 25 connection check listed `ibm_fez` and `ibm_kingston`.
+This prospective CZ study uses those names explicitly. The original QRisk
+campaign still names Fez and Marrakesh; its snapshots and the December 23
+control below remain historical evidence. No Marrakesh data is relabeled.
+
+FakeKingston's April 15, 2026 snapshot has 156 qubits and dt = 4 ns. CZ
+on (1,2), (3,4), (3,16) and (8,9) takes 17 ticks (68 ns) each; SX and X
+take 8 ticks and readout takes 570 ticks on the probe sites. These values
+are for offline checks only. The workflow reconstructs each probe on the
+current Target and checks the minimum endpoint distances on the CZ graph
+(1 hop for path and branch, 6 for distant), duration and delay constraints.
+It stops if the layout assumptions fail. It never substitutes devices.
+
 ## Reproduce the negative control
 
 Use Python 3.12 in a fresh environment in the repository root:
@@ -17,11 +32,17 @@ python -m mlirq_qiskit.experiments.cz_cloud analyze --output results/new-probes
 
 Use **analyze** alone with an existing results directory. A new simulation
 requires an unused directory. Neither command connects to IBM. The Aer
-stabilizer simulation uses FakeFez and FakeMarrakesh gate and readout
+stabilizer simulation defaults to FakeFez and FakeKingston gate and readout
 errors with thermal relaxation disabled. There is no additional joint-gate
 noise, so this checks for false selection, not physical crosstalk. The tests
 also inject a known contrast through a mock job, exercise recovery and
 check that the existing scheduler delays only the implicated CZ.
+
+To run or analyze just one device, add `--backend ibm_kingston` (or
+`ibm_fez`). To reproduce archived Marrakesh controls, use
+`--backend ibm_marrakesh` with a separate directory. The original two-device
+analysis is also supported. Kingston uses Aer seeds 20261243 and 20261244;
+the original simulation seeds are unchanged.
 
 ## Frozen probe design: cz-mirror-v1
 
@@ -71,14 +92,17 @@ a specific physical mechanism.
 
 ## Hardware: manual dispatch only
 
-After this workflow and its dependencies reach main, open **Actions → IBM
-CZ overlap probes → Run workflow** on main. Use the existing repository
+Open **Actions → IBM CZ overlap probes → Run workflow** on main. Use the
+existing repository
 secrets `IBM_QUANTUM_API_KEY` and `IBM_QUANTUM_CRN`. Do not run the separate
 older QRisk hardware workflow for this study.
 
-1. Choose one device and **preflight**. This reads its target, quota and
-   existing ledger and checks the screen circuits without submitting.
-2. **screen** requests one paid job on that device. Repeat for the other
+1. Keep **preflight** and **both** to check both devices without a QPU job.
+   Inspect the run summary for the live CZ timings, error estimates, graph
+   distances, estimated usage, ledger headroom and current IBM balance.
+   You can also preflight a single device.
+2. Select **one** physical backend and **screen** to request one paid job.
+   The workflow rejects **both** outside preflight. Repeat for the other
    device after settlement. Each submission includes all three pairs.
 3. At least 24 hours after each screen was collected, run **confirm** on
    that device, including when the screen was negative. A time gap alone
@@ -141,7 +165,7 @@ ideal distribution, and report the full placement sweep separately from
 the exposed subset. Do not tune thresholds or choose workloads on the basis
 of the observed accuracy gains.
 
-### Offline result (December 23, 2026)
+### Historical offline control: Fez and Marrakesh (December 23, 2026)
 
 Python 3.12.16, Qiskit 2.5.2, Runtime 0.47.0, Aer 0.17.2, NumPy 2.5.5.
 Each cell reports mean gain in percentage points and the number of seeds

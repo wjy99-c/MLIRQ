@@ -15,7 +15,8 @@ from qiskit_ibm_runtime import SamplerV2
 
 from .budget import Ledger, reservation_seconds, seconds
 from .common import ROOT, digest, read_json, write_json
-from .cz_probes import BACKENDS, SHOTS, STAGES, load_plan, prepare, simulate
+from .cz_probes import (BACKENDS, PAIRS, PROBE_BACKENDS, SHOTS, STAGES, load_plan,
+                        prepare, simulate)
 from .cz_profiles import analyze, contrasts
 from .ibm_access import connect, safe_error
 from .usage_guard import FLOOR, MARGIN, TERMINAL
@@ -40,6 +41,16 @@ def check_quota(service):
     if remaining <= FLOOR + MARGIN + CAP:
         raise Halt("Not enough time above the 50-minute floor and safety buffer.")
     return remaining
+
+
+def probe_distances(target):
+    """Nearest endpoint distance on the actual CZ graph, not the SDK model's name."""
+    graph = target.build_coupling_map(two_q_gate="cz")
+    distances = {name: min(graph.distance(i, j) for i in a for j in b)
+                 for name, (a, b) in PAIRS.items()}
+    if distances != {"path": 1, "branch": 1, "distant": 6}:
+        raise Halt("CZ topology differs from the planned probe design.")
+    return distances
 
 
 def calibration(target, timing):
@@ -70,6 +81,8 @@ def check_confirm(root, name):
 
 
 def new_job(service, store, ledger, root, name, stage, *, submit):
+    if name not in PROBE_BACKENDS or stage not in STAGES:
+        raise Halt("Not an active probe device or stage.")
     summary = ledger.summary()
     if summary["pending_reserved_seconds"] or summary["available_seconds"] < CAP:
         raise Halt("Pending reservations or insufficient project budget.")
@@ -77,6 +90,7 @@ def new_job(service, store, ledger, root, name, stage, *, submit):
     if backend.name != name or not backend.status().operational:
         raise Halt("Requested device unavailable; no fallback.")
     check_quota(service)
+    distances = probe_distances(backend.target)
     if stage == "confirm":
         check_confirm(root, name)
     folder = root / name / stage
@@ -87,12 +101,16 @@ def new_job(service, store, ledger, root, name, stage, *, submit):
         plan, circuits = prepare(folder if submit else Path(tmp), backend, stage, live=True)
         if reservation_seconds(plan["estimate_seconds"]) > CAP:
             raise Halt("Conservative job estimate exceeds cap.")
-        print(json.dumps(dict(backend=name, stage=stage, circuits=len(circuits),
-                              estimate_seconds=plan["estimate_seconds"], cap=CAP,
-                              remaining_seconds=check_quota(service),
-                              available_seconds=summary["available_seconds"])), flush=True)
+        check = dict(backend=name, stage=stage, circuits=len(circuits), distances=distances,
+                     estimate_seconds=plan["estimate_seconds"], cap=CAP,
+                     remaining_seconds=check_quota(service),
+                     available_seconds=summary["available_seconds"])
         if not submit:
-            return
+            check.update(timing=plan["timing"], errors=calibration(backend.target, plan["timing"]),
+                         hardware_submitted=False)
+        print(json.dumps(check), flush=True)
+        if not submit:
+            return check
     tag = prefix + uuid.uuid4().hex
     key = tag + ":0"
     options = dict(max_execution_time=CAP, dynamical_decoupling={"enable": False},
@@ -102,6 +120,7 @@ def new_job(service, store, ledger, root, name, stage, *, submit):
     if not ledger.reserve(key, CAP, backend=name, run_id=tag):
         raise Halt("Insufficient project budget.")
     ticket = dict(tag=tag, submitted=now().isoformat(), plan_sha256=digest(plan),
+                  distances=distances,
                   revision=os.environ.get("GITHUB_SHA"), options=options,
                   errors=calibration(backend.target, plan["timing"]),
                   versions={p: version(p) for p in ("qiskit", "qiskit-ibm-runtime", "numpy")})
@@ -201,32 +220,47 @@ def main():
     if args.submit != (args.action in STAGES):
         parser.error("Only screen and confirm require and accept --submit")
     if args.action in ("simulate", "analyze"):
+        names = (args.backend,) if args.backend else PROBE_BACKENDS
         if args.action == "simulate":
-            if args.backend:
-                parser.error("simulate reproduces both backends")
-            simulate(args.output)
-        for name in ([args.backend] if args.backend else BACKENDS):
+            simulate(args.output, names)
+        elif not args.backend and (args.output / "ibm_marrakesh").is_dir():
+            # Reproduce the previous two-device kit without relabeling any files.
+            if (args.output / "ibm_kingston").is_dir():
+                parser.error("Multiple cohorts present; specify --backend")
+            names = ("ibm_fez", "ibm_marrakesh")
+        for name in names:
             report = analyze(args.output, name)
             print(name, report["status"], report.get("diagnostic", ""))
         return
-    if not args.state or not args.backend:
-        parser.error("Cloud actions require --state and --backend")
+    if not args.state or (not args.backend and args.action != "preflight"):
+        parser.error("Cloud actions need --state and, except for preflight, a single --backend")
     from .cloud import GitState, verify_campaign
     try:
         config = read_json(ROOT / "experiments/configs/cloud-campaign.json")
         secrets = [os.getenv(k, "").strip() for k in ("IBM_QUANTUM_API_KEY", "IBM_QUANTUM_CRN")]
         store = GitState(args.state, config["state_branch"], secrets)
-        campaign = verify_campaign(store, config)
-        if args.backend not in campaign["backends"]:
-            raise Halt("Backend outside campaign.")
+        # Keep the old QRisk device list and identity checks intact. Only the
+        # CZ experiment has its own device list; it shares the original ledger.
+        verify_campaign(store, config)
+        if tuple(config["cz_probe_backends"]) != PROBE_BACKENDS:
+            raise Halt("Unexpected CZ probe configuration.")
+        if args.backend and args.backend not in PROBE_BACKENDS:
+            raise Halt("Backend not enabled for this CZ study.")
         ledger = Ledger(store.root / "campaign/budget.json")
         root = store.root / "campaign" / DIRECTORY
         service = connect()
-        if args.action.startswith("collect-"):
+        if args.action == "preflight":
+            for name in ((args.backend,) if args.backend else PROBE_BACKENDS):
+                check = new_job(service, store, ledger, root, name, "screen", submit=False)
+                summary = os.environ.get("GITHUB_STEP_SUMMARY")
+                if summary:
+                    with open(summary, "a") as f:
+                        f.write(f"## {name}: preflight only (no QPU job)\n\n"
+                                + "```json\n" + json.dumps(check, indent=2) + "\n```\n")
+        elif args.action.startswith("collect-"):
             collect(service, store, ledger, root, args.backend, args.action.split("-")[1])
         else:
-            stage = args.action if args.submit else "screen"
-            new_job(service, store, ledger, root, args.backend, stage, submit=args.submit)
+            new_job(service, store, ledger, root, args.backend, args.action, submit=args.submit)
     except Halt as exc:
         raise SystemExit(str(exc)) from None
     except Exception as exc:

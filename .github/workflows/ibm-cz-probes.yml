@@ -9,9 +9,10 @@ on:
         default: preflight
         required: true
       backend:
-        description: 'Physical device'
+        description: 'Both devices for preflight; choose one device for a job or collection'
         type: choice
-        options: [ibm_fez, ibm_marrakesh]
+        options: [both, ibm_fez, ibm_kingston]
+        default: both
         required: true
 permissions:
   contents: write
@@ -51,11 +52,19 @@ jobs:
           OPENBLAS_NUM_THREADS: '1'
         run: |
           extra=()
+          if [[ "$PROBE_BACKEND" == both ]]; then
+            if [[ "$PROBE_ACTION" != preflight ]]; then
+              echo "::error::Only preflight may check both devices. Select one device."
+              exit 1
+            fi
+          else
+            extra+=(--backend "$PROBE_BACKEND")
+          fi
           case "$PROBE_ACTION" in
             screen|confirm) extra+=(--submit) ;;
           esac
           python -m mlirq_qiskit.experiments.cz_cloud "$PROBE_ACTION" \
-            --backend "$PROBE_BACKEND" --state ../cloud-state "${extra[@]}"
+            --state ../cloud-state "${extra[@]}"
       - name: Archive checked probe results
         if: success() && inputs.action != 'preflight'
         uses: actions/upload-artifact@v4
