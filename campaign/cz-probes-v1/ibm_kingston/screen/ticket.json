@@ -150,6 +150,7 @@
       ]
     }
   },
+  "job_id": "dcnqjepkg2os73er5fig",
   "options": {
     "dynamical_decoupling": {
       "enable": false
@@ -168,6 +169,7 @@
   },
   "plan_sha256": "711dbf2fead65842bfe0294e951dd9a2788bd37b4f46ba04ac1813293dc8d97a",
   "revision": "af58c723fd8c2729aecc4a85a6b881b585dd0e7b",
+  "status": "DONE",
   "submitted": "2026-12-26T11:49:12.933530+00:00",
   "tag": "mlirq-cz-v1-ibm_kingston-screen-636311110c9248b2b8be8c0fc5094afa",
   "versions": {
