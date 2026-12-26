@@ -1,0 +1,30 @@
+{
+  "backend": "ibm_fez",
+  "margin": 0.005,
+  "min_wins": 11,
+  "protocol": "cz-mirror-v1",
+  "source": "ibm-runtime",
+  "stages": {
+    "screen": {
+      "branch": {
+        "above_margin": 1,
+        "mean_gain": -0.004964192708333333,
+        "median_gain": -0.001953125,
+        "passes": false
+      },
+      "distant": {
+        "above_margin": 12,
+        "mean_gain": 0.06103515625,
+        "median_gain": 0.06298828125,
+        "passes": true
+      },
+      "path": {
+        "above_margin": 5,
+        "mean_gain": 0.0028483072916666665,
+        "median_gain": -0.00048828125,
+        "passes": false
+      }
+    }
+  },
+  "status": "screen-only"
+}
