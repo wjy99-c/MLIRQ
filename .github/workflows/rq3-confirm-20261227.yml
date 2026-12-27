@@ -1,0 +1,87 @@
+name: RQ3 confirm once (2026-12-27)
+# Activation: merge before 12:00 UTC. Delete after this window.
+# Cron has no year field; gate the date before checkout and each device.
+on:
+  schedule:
+    - cron: '0 12 27 12 *'
+permissions: {}
+jobs:
+  window:
+    if: >-
+      github.repository == 'wjy99-c/MLIRQ' &&
+      github.event_name == 'schedule' &&
+      github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    outputs:
+      active: ${{ steps.guard.outputs.active }}
+    steps:
+      - id: guard
+        run: |
+          case "$(date -u +%Y%m%d%H)" in
+            2026122712|2026122713) echo "active=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Outside the approved UTC window; skip." ;;
+          esac
+
+  confirm:
+    needs: window
+    if: needs.window.outputs.active == 'true' && github.run_attempt == '1'
+    permissions:
+      contents: write
+    concurrency:
+      group: mlirq-ibm-hardware-campaign
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: af58c723fd8c2729aecc4a85a6b881b585dd0e7b
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the screen environment
+        working-directory: source
+        run: python -m pip install -r experiments/requirements.txt numpy==2.5.5 -e .
+      - uses: actions/checkout@v4
+        with:
+          ref: mlirq-hardware-state
+          path: cloud-state
+      - name: Require the exact settled screen ledger
+        working-directory: cloud-state
+        run: |
+          if [[ "$(git rev-parse HEAD)" != "0de2486abe829032774eb0e124b57e40051b8aa1" ]]; then
+            echo "::error::Campaign state changed. Inspect it; do not retry."
+            exit 1
+          fi
+
+      - name: Check both devices, then confirm serially with the original guards
+        working-directory: source
+        shell: bash
+        env:
+          IBM_QUANTUM_API_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_QUANTUM_CRN: ${{ secrets.IBM_QUANTUM_CRN }}
+          RAYON_NUM_THREADS: '1'
+          QISKIT_PARALLEL: 'FALSE'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          probe() {
+            case "$(date -u +%Y%m%d%H)" in
+              2026122712|2026122713) ;;
+              *) echo "::error::Launch window closed."; exit 1 ;;
+            esac
+            python -m mlirq_qiskit.experiments.cz_cloud "$@" --state ../cloud-state
+          }
+          probe preflight
+          probe confirm --backend ibm_fez --submit
+          # The first confirm returns success only after collection and settlement.
+          probe confirm --backend ibm_kingston --submit
+      - name: Archive the two confirmed datasets
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlirq-rq3-confirm-20261227-${{ github.run_id }}
+          path: cloud-state/campaign/cz-probes-v1/
+          if-no-files-found: error
